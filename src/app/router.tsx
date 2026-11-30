@@ -2,69 +2,56 @@ import { createBrowserRouter } from "react-router-dom";
 import { ProtectedLayout } from "./layouts/ProtectedLayout";
 import AdminLayout from "./layouts/AdminLayout";
 import AuthLayout from "./layouts/AuthLayout";
-import SignInPage from "@/features/auth/pages/SignInPage";
-import ActivarPage from "@/features/auth/pages/ActivarPage";
-import InicioPage from "@/features/inicio/pages/InicioPage";
-import EstadoPage from "@/features/inicio/pages/EstadoPage";
+import SplashScreen from "@/shared/components/SplashScreen";
 import Error404 from "@/features/error-pages/pages/Error404";
-import CuentasPage from "@/features/cuentas/pages/CuentasPage";
-import CuentaDetallePage from "@/features/cuentas/pages/CuentaDetallePage";
-import RolesPage from "@/features/cuentas/pages/RolesPage";
-import DepartamentosPage from "@/features/departamentos/pages/DepartamentosPage";
-import DepartamentoPage from "@/features/departamentos/pages/DepartamentoPage";
-import PersonasPage from "@/features/personas/pages/PersonasPage";
-import PersonaPage from "@/features/personas/pages/PersonaPage";
-import PeriodosPage from "@/features/periodos/pages/PeriodosPage";
-import PeriodoPage from "@/features/periodos/pages/PeriodoPage";
-import GastosPage from "@/features/gastos/pages/GastosPage";
-import GastoPage from "@/features/gastos/pages/GastoPage";
-import ProveedoresPage from "@/features/gastos/pages/ProveedoresPage";
-import LiquidacionesPage from "@/features/liquidaciones/pages/LiquidacionesPage";
-import LiquidacionPage from "@/features/liquidaciones/pages/LiquidacionPage";
-import MultasPage from "@/features/multas/pages/MultasPage";
-import ReportesPage from "@/features/reportes/pages/ReportesPage";
-import AvisosPage from "@/features/avisos/pages/AvisosPage";
-import EstructuraPage from "@/features/estructura/pages/EstructuraPage";
+
+// Cada pantalla en su propio archivo: el inicio de sesión no descarga toda la
+// administración, y cada sección se baja la primera vez que se abre.
+const pagina = (cargar: () => Promise<{ default: React.ComponentType }>) => async () => ({
+  Component: (await cargar()).default,
+});
 
 export const router = createBrowserRouter([
   {
     path: "/",
     element: <ProtectedLayout />,
     errorElement: <Error404 />,
+    hydrateFallbackElement: <SplashScreen />,
     children: [
       {
         element: <AdminLayout />,
         children: [
-          { index: true, element: <InicioPage />, handle: { titulo: "Inicio" } },
-          { path: "estructura", element: <EstructuraPage />, handle: { titulo: "Estructura" } },
-          { path: "departamentos", element: <DepartamentosPage />, handle: { titulo: "Departamentos" } },
-          { path: "departamentos/:id", element: <DepartamentoPage />, handle: { titulo: "Departamento" } },
-          { path: "personas", element: <PersonasPage />, handle: { titulo: "Personas" } },
-          { path: "personas/:id", element: <PersonaPage />, handle: { titulo: "Persona" } },
-          { path: "periodos", element: <PeriodosPage />, handle: { titulo: "Periodos y cuotas" } },
-          { path: "periodos/:id", element: <PeriodoPage />, handle: { titulo: "Periodo" } },
-          { path: "gastos", element: <GastosPage />, handle: { titulo: "Gastos" } },
-          { path: "gastos/:id", element: <GastoPage />, handle: { titulo: "Gasto" } },
-          { path: "proveedores", element: <ProveedoresPage />, handle: { titulo: "Proveedores" } },
-          { path: "liquidaciones", element: <LiquidacionesPage />, handle: { titulo: "Liquidaciones" } },
-          { path: "liquidaciones/:id", element: <LiquidacionPage />, handle: { titulo: "Liquidación" } },
-          { path: "multas", element: <MultasPage />, handle: { titulo: "Multas" } },
-          { path: "reportes", element: <ReportesPage />, handle: { titulo: "Reportes" } },
-          { path: "avisos", element: <AvisosPage />, handle: { titulo: "Avisos" } },
-          { path: "cuentas", element: <CuentasPage />, handle: { titulo: "Cuentas de acceso" } },
-          { path: "cuentas/:id", element: <CuentaDetallePage />, handle: { titulo: "Cuenta" } },
-          { path: "roles", element: <RolesPage />, handle: { titulo: "Roles y permisos" } },
+          { index: true, lazy: pagina(() => import("@/features/inicio/pages/InicioPage")), handle: { titulo: "Inicio" } },
+          { path: "estructura", lazy: pagina(() => import("@/features/estructura/pages/EstructuraPage")), handle: { titulo: "Estructura" } },
+          { path: "departamentos", lazy: pagina(() => import("@/features/departamentos/pages/DepartamentosPage")), handle: { titulo: "Departamentos" } },
+          { path: "departamentos/:id", lazy: pagina(() => import("@/features/departamentos/pages/DepartamentoPage")), handle: { titulo: "Departamento" } },
+          { path: "personas", lazy: pagina(() => import("@/features/personas/pages/PersonasPage")), handle: { titulo: "Personas" } },
+          { path: "personas/:id", lazy: pagina(() => import("@/features/personas/pages/PersonaPage")), handle: { titulo: "Persona" } },
+          { path: "periodos", lazy: pagina(() => import("@/features/periodos/pages/PeriodosPage")), handle: { titulo: "Periodos y cuotas" } },
+          { path: "periodos/:id", lazy: pagina(() => import("@/features/periodos/pages/PeriodoPage")), handle: { titulo: "Periodo" } },
+          { path: "gastos", lazy: pagina(() => import("@/features/gastos/pages/GastosPage")), handle: { titulo: "Gastos" } },
+          { path: "gastos/:id", lazy: pagina(() => import("@/features/gastos/pages/GastoPage")), handle: { titulo: "Gasto" } },
+          { path: "proveedores", lazy: pagina(() => import("@/features/gastos/pages/ProveedoresPage")), handle: { titulo: "Proveedores" } },
+          { path: "liquidaciones", lazy: pagina(() => import("@/features/liquidaciones/pages/LiquidacionesPage")), handle: { titulo: "Liquidaciones" } },
+          { path: "liquidaciones/:id", lazy: pagina(() => import("@/features/liquidaciones/pages/LiquidacionPage")), handle: { titulo: "Liquidación" } },
+          { path: "multas", lazy: pagina(() => import("@/features/multas/pages/MultasPage")), handle: { titulo: "Multas" } },
+          { path: "reportes", lazy: pagina(() => import("@/features/reportes/pages/ReportesPage")), handle: { titulo: "Reportes" } },
+          { path: "avisos", lazy: pagina(() => import("@/features/avisos/pages/AvisosPage")), handle: { titulo: "Avisos" } },
+          { path: "cuentas", lazy: pagina(() => import("@/features/cuentas/pages/CuentasPage")), handle: { titulo: "Cuentas de acceso" } },
+          { path: "cuentas/:id", lazy: pagina(() => import("@/features/cuentas/pages/CuentaDetallePage")), handle: { titulo: "Cuenta" } },
+          { path: "roles", lazy: pagina(() => import("@/features/cuentas/pages/RolesPage")), handle: { titulo: "Roles y permisos" } },
         ],
       },
     ],
   },
   {
     element: <AuthLayout />,
+    hydrateFallbackElement: <SplashScreen />,
     children: [
-      { path: "/login", element: <SignInPage /> },
-      { path: "/activar", element: <ActivarPage /> },
+      { path: "/login", lazy: pagina(() => import("@/features/auth/pages/SignInPage")) },
+      { path: "/activar", lazy: pagina(() => import("@/features/auth/pages/ActivarPage")) },
     ],
   },
-  { path: "/estado", element: <EstadoPage /> },
+  { path: "/estado", lazy: pagina(() => import("@/features/inicio/pages/EstadoPage")), hydrateFallbackElement: <SplashScreen /> },
   { path: "*", element: <Error404 /> },
 ]);
