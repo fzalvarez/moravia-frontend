@@ -1,5 +1,7 @@
 import { useState } from "react";
 import { useMutation, useQueryClient } from "@tanstack/react-query";
+import { useForm } from "react-hook-form";
+import { zodResolver } from "@hookform/resolvers/zod";
 import { Button } from "@/components/ui/button";
 import { Input } from "@/components/ui/input";
 import { Checkbox } from "@/components/ui/checkbox";
@@ -7,8 +9,17 @@ import { Buscador } from "@/shared/components/app/Buscador";
 import { CodigoActivacion, Modal } from "@/shared/components/app/Dialogos";
 import { Campo, ErrorFormulario } from "@/shared/components/app/Formulario";
 import { getApiErrorDetails, getApiErrorMessage } from "@/shared/lib/http-error";
+import { aplicarErroresApi } from "@/shared/lib/formularios";
 import { listarDepartamentos, type Departamento } from "@/features/departamentos/services/departamentos.service";
-import { listarPersonas, nombreCompleto, type Persona } from "@/features/personas/services/personas.service";
+import {
+  clavesPersonas,
+  crearPersona,
+  listarPersonas,
+  nombreCompleto,
+  type Persona,
+} from "@/features/personas/services/personas.service";
+import { CamposPersona } from "@/features/personas/components/PersonaCampos";
+import { datosPersona, esquemaPersona, type ValoresPersona } from "@/features/personas/validation/persona.schema";
 import {
   clavesCuentas,
   crearCuenta,
@@ -18,22 +29,32 @@ import {
 } from "../services/cuentas.service";
 
 type Tipo = "personal" | "departamento";
+type ModoPersona = "existente" | "nueva";
+
+const PERSONA_VACIA: ValoresPersona = { nombres: "", apellidos: "", tipo_documento: "", numero_documento: "", telefono: "", correo: "" };
 
 export function NuevaCuentaDialog({ abierto, onCerrar }: { abierto: boolean; onCerrar: () => void }) {
   const qc = useQueryClient();
   const [tipo, setTipo] = useState<Tipo>("personal");
+  const [modoPersona, setModoPersona] = useState<ModoPersona>("existente");
   const [usuario, setUsuario] = useState("");
   const [persona, setPersona] = useState<Persona | null>(null);
+  // Persona registrada desde este formulario. Se conserva para reintentar la cuenta sin registrarla otra vez.
+  const [personaRegistrada, setPersonaRegistrada] = useState<Persona | null>(null);
   const [departamento, setDepartamento] = useState<Departamento | null>(null);
   const [roles, setRoles] = useState<CodigoRol[]>([]);
   const [errores, setErrores] = useState<Record<string, string>>({});
   const [error, setError] = useState<string | null>(null);
   const [creada, setCreada] = useState<Creada | null>(null);
+  const formPersona = useForm<ValoresPersona>({ resolver: zodResolver(esquemaPersona), defaultValues: PERSONA_VACIA });
 
   const reiniciar = () => {
     setTipo("personal");
+    setModoPersona("existente");
     setUsuario("");
     setPersona(null);
+    setPersonaRegistrada(null);
+    formPersona.reset(PERSONA_VACIA);
     setDepartamento(null);
     setRoles([]);
     setErrores({});
@@ -45,6 +66,16 @@ export function NuevaCuentaDialog({ abierto, onCerrar }: { abierto: boolean; onC
     reiniciar();
     onCerrar();
   };
+
+  const elegirModo = (m: ModoPersona) => {
+    setModoPersona(m);
+    setPersona(null);
+  };
+
+  const registrarPersona = useMutation({
+    mutationFn: crearPersona,
+    onSuccess: () => qc.invalidateQueries({ queryKey: clavesPersonas.todas }),
+  });
 
   const mutacion = useMutation({
     mutationFn: crearCuenta,
@@ -58,22 +89,40 @@ export function NuevaCuentaDialog({ abierto, onCerrar }: { abierto: boolean; onC
     },
   });
 
-  const enviar = (e: React.FormEvent) => {
+  const enviar = async (e: React.FormEvent) => {
     e.preventDefault();
     const locales: Record<string, string> = {};
     if (!usuario.trim()) locales.nombre_usuario = "Requerido";
-    if (tipo === "personal" && !persona) locales.persona_id = "Elija una persona";
+    if (tipo === "personal" && modoPersona === "existente" && !persona) locales.persona_id = "Elija una persona";
     if (tipo === "personal" && roles.length === 0) locales.roles = "Elija al menos un rol";
     if (tipo === "departamento" && !departamento) locales.departamento_id = "Elija un departamento";
     setErrores(locales);
     setError(null);
     if (Object.keys(locales).length) return;
-    mutacion.mutate(
-      tipo === "personal"
-        ? { nombre_usuario: usuario.trim(), persona_id: persona!.id, roles }
-        : { nombre_usuario: usuario.trim(), departamento_id: departamento!.id, roles: [] }
-    );
+
+    if (tipo === "departamento") {
+      mutacion.mutate({ nombre_usuario: usuario.trim(), departamento_id: departamento!.id, roles: [] });
+      return;
+    }
+
+    let personaId = persona?.id;
+    if (modoPersona === "nueva") {
+      if (!(await formPersona.trigger())) return;
+      try {
+        const registrada = await registrarPersona.mutateAsync(datosPersona(formPersona.getValues()));
+        setPersonaRegistrada(registrada);
+        setPersona(registrada);
+        setModoPersona("existente");
+        personaId = registrada.id;
+      } catch (err) {
+        setError(aplicarErroresApi(err, formPersona.setError, undefined, "No se pudo registrar la persona."));
+        return;
+      }
+    }
+    mutacion.mutate({ nombre_usuario: usuario.trim(), persona_id: personaId!, roles });
   };
+
+  const ocupado = registrarPersona.isPending || mutacion.isPending;
 
   if (creada) {
     return (
@@ -92,10 +141,10 @@ export function NuevaCuentaDialog({ abierto, onCerrar }: { abierto: boolean; onC
       onSubmit={enviar}
       pie={
         <>
-          <Button type="button" variant="outline" onClick={cerrar} disabled={mutacion.isPending}>
+          <Button type="button" variant="outline" onClick={cerrar} disabled={ocupado}>
             Cancelar
           </Button>
-          <Button type="submit" loading={mutacion.isPending}>
+          <Button type="submit" loading={ocupado}>
             Crear cuenta
           </Button>
         </>
@@ -124,17 +173,34 @@ export function NuevaCuentaDialog({ abierto, onCerrar }: { abierto: boolean; onC
       {tipo === "personal" ? (
         <>
           <Campo label="Persona" error={errores.persona_id}>
-            <Buscador
-              clave={["personas"]}
-              buscar={async (q) => (await listarPersonas({ q, limit: 20 })).items}
-              idDe={(p) => p.id}
-              etiqueta={nombreCompleto}
-              detalle={(p) => p.numero_documento}
-              seleccionado={persona}
-              onSeleccionar={setPersona}
-              placeholder="Buscar por nombre o documento"
-              invalido={!!errores.persona_id}
-            />
+            <div className="grid grid-cols-2 gap-2">
+              {(["existente", "nueva"] as ModoPersona[]).map((m) => (
+                <button
+                  key={m}
+                  type="button"
+                  onClick={() => elegirModo(m)}
+                  disabled={m === "nueva" && personaRegistrada !== null}
+                  className={`rounded-lg border px-3 py-2 text-left text-sm disabled:opacity-50 ${modoPersona === m ? "border-brand-500 bg-brand-50" : "border-gray-200"}`}
+                >
+                  {m === "existente" ? "Buscar existente" : "Registrar nueva"}
+                </button>
+              ))}
+            </div>
+            {modoPersona === "existente" ? (
+              <Buscador
+                clave={["personas"]}
+                buscar={async (q) => (await listarPersonas({ q, limit: 20 })).items}
+                idDe={(p) => p.id}
+                etiqueta={nombreCompleto}
+                detalle={(p) => p.numero_documento}
+                seleccionado={persona}
+                onSeleccionar={setPersona}
+                placeholder="Buscar por nombre o documento"
+                invalido={!!errores.persona_id}
+              />
+            ) : (
+              <CamposPersona form={formPersona} />
+            )}
           </Campo>
           <Campo label="Roles" error={errores.roles}>
             <div className="space-y-2">
