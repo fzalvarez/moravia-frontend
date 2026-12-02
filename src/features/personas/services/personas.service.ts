@@ -7,6 +7,7 @@ export type PersonaCrear = Esquema<"PersonaCrear">;
 export type Vinculo = Esquema<"VinculoSalida">;
 export type VinculoResultado = Esquema<"VinculoResultado">;
 export type TipoVinculo = Esquema<"TipoVinculo">;
+export type DatosDni = Esquema<"DatosDniSalida">;
 
 export type FiltroPersonas = { q?: string; limit?: number; offset?: number };
 
@@ -14,6 +15,7 @@ export const clavesPersonas = {
   todas: ["personas"] as const,
   lista: (f: FiltroPersonas) => ["personas", "lista", f] as const,
   una: (id: string) => ["personas", id] as const,
+  dni: (dni: string) => ["personas", "dni", dni] as const,
   vinculos: (id: string) => ["personas", id, "vinculos"] as const,
   ocupantes: (departamentoId: string, vigentes: boolean) => ["departamentos", departamentoId, "vinculos", vigentes] as const,
 };
@@ -27,6 +29,10 @@ export const crearPersona = async (d: PersonaCrear): Promise<Persona> => (await 
 
 export const actualizarPersona = async (id: string, d: Partial<PersonaCrear>): Promise<Persona> =>
   (await api.patch<Persona>(`/personas/${id}`, d)).data;
+
+/** Consulta el DNI a través de nuestro backend, que llama a DatosPerú con su clave. */
+export const consultarDni = async (dni: string): Promise<DatosDni> =>
+  (await api.post<DatosDni>("/personas/consulta-dni", { dni })).data;
 
 export const borrarPersona = async (id: string): Promise<void> => {
   await api.delete(`/personas/${id}`);

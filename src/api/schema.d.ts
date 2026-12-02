@@ -289,7 +289,11 @@ export interface paths {
         get: operations["obtener_departamento_api_v1_departamentos__departamento_id__get"];
         put?: never;
         post?: never;
-        delete?: never;
+        /**
+         * Eliminar Departamento
+         * @description Solo sin historial (D-062); si no, 409 y se desactiva.
+         */
+        delete: operations["eliminar_departamento_api_v1_departamentos__departamento_id__delete"];
         options?: never;
         head?: never;
         /** Actualizar Departamento */
@@ -435,6 +439,23 @@ export interface paths {
         put?: never;
         /** Crear Persona */
         post: operations["crear_persona_api_v1_personas_post"];
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/api/v1/personas/consulta-dni": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        get?: never;
+        put?: never;
+        /** Consultar Dni Persona */
+        post: operations["consultar_dni_persona_api_v1_personas_consulta_dni_post"];
         delete?: never;
         options?: never;
         head?: never;
@@ -1875,6 +1896,11 @@ export interface components {
             /** Departamentos */
             departamentos: components["schemas"]["ParametroDepartamentoEntrada-Output"][];
         };
+        /** ConsultaDniEntrada */
+        ConsultaDniEntrada: {
+            /** Dni */
+            dni: string;
+        };
         /** CuentaCrear */
         CuentaCrear: {
             /** Nombre Usuario */
@@ -1899,6 +1925,15 @@ export interface components {
             limit: number;
             /** Offset */
             offset: number;
+        };
+        /** DatosDniSalida */
+        DatosDniSalida: {
+            /** Dni */
+            dni: string;
+            /** Nombres */
+            nombres: string;
+            /** Apellidos */
+            apellidos: string;
         };
         /** DepartamentoActualizar */
         DepartamentoActualizar: {
@@ -3892,6 +3927,35 @@ export interface operations {
             };
         };
     };
+    eliminar_departamento_api_v1_departamentos__departamento_id__delete: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path: {
+                departamento_id: string;
+            };
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            /** @description Successful Response */
+            204: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content?: never;
+            };
+            /** @description Validation Error */
+            422: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["HTTPValidationError"];
+                };
+            };
+        };
+    };
     actualizar_departamento_api_v1_departamentos__departamento_id__patch: {
         parameters: {
             query?: never;
@@ -4356,6 +4420,39 @@ export interface operations {
                 };
                 content: {
                     "application/json": components["schemas"]["PersonaSalida"];
+                };
+            };
+            /** @description Validation Error */
+            422: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["HTTPValidationError"];
+                };
+            };
+        };
+    };
+    consultar_dni_persona_api_v1_personas_consulta_dni_post: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        requestBody: {
+            content: {
+                "application/json": components["schemas"]["ConsultaDniEntrada"];
+            };
+        };
+        responses: {
+            /** @description Successful Response */
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["DatosDniSalida"];
                 };
             };
             /** @description Validation Error */
