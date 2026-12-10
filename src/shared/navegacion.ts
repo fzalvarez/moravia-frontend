@@ -1,6 +1,7 @@
 import {
   BarChart3Icon,
   Building2Icon,
+  CalendarDaysIcon,
   CalendarRangeIcon,
   FileTextIcon,
   GavelIcon,
@@ -11,6 +12,7 @@ import {
   MessageSquareTextIcon,
   ReceiptIcon,
   ShieldCheckIcon,
+  TreePineIcon,
   TruckIcon,
   UsersIcon,
 } from "lucide-react";
@@ -35,6 +37,8 @@ export const SECCIONES: { label: string; items: Seccion[] }[] = [
       { label: "Avisos", icon: MegaphoneIcon, to: "/avisos", descripcion: "Comunicados a los departamentos", visible: (p) => p.esAdministrador },
       { label: "Solicitudes", icon: InboxIcon, to: "/solicitudes", descripcion: "Reclamos y consultas de los departamentos", visible: (p) => p.puede("solicitudes.gestionar") },
       { label: "Comunicados", icon: MessageSquareTextIcon, to: "/comunicados", descripcion: "Publicaciones entre vecinos de cada torre", visible: (p) => p.puede("comunicados.moderar") },
+      { label: "Áreas comunes", icon: TreePineIcon, to: "/areas-comunes", descripcion: "Espacios, horarios, fotografías y bloqueos", visible: (p) => p.puede("reservas.gestionar") },
+      { label: "Reservas", icon: CalendarDaysIcon, to: "/reservas", descripcion: "Reservas de áreas comunes y aprobaciones", visible: (p) => p.puede("reservas.gestionar") },
     ],
   },
   {

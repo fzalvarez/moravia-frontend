@@ -1996,6 +1996,300 @@ export interface paths {
         patch?: never;
         trace?: never;
     };
+    "/api/v1/areas-comunes": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        /** Listar */
+        get: operations["listar_api_v1_areas_comunes_get"];
+        put?: never;
+        /** Crear */
+        post: operations["crear_api_v1_areas_comunes_post"];
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/api/v1/areas-comunes/fotos/{foto_id}/contenido": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        /** Descargar Foto */
+        get: operations["descargar_foto_api_v1_areas_comunes_fotos__foto_id__contenido_get"];
+        put?: never;
+        post?: never;
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/api/v1/areas-comunes/{area_id}": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        /** Obtener */
+        get: operations["obtener_api_v1_areas_comunes__area_id__get"];
+        /** Actualizar */
+        put: operations["actualizar_api_v1_areas_comunes__area_id__put"];
+        post?: never;
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/api/v1/areas-comunes/{area_id}/fotos": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        get?: never;
+        put?: never;
+        /** Subir Foto */
+        post: operations["subir_foto_api_v1_areas_comunes__area_id__fotos_post"];
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/api/v1/areas-comunes/{area_id}/fotos/{foto_id}": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        get?: never;
+        put?: never;
+        post?: never;
+        /** Quitar Foto */
+        delete: operations["quitar_foto_api_v1_areas_comunes__area_id__fotos__foto_id__delete"];
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/api/v1/areas-comunes/{area_id}/disponibilidad": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        /** Disponibilidad */
+        get: operations["disponibilidad_api_v1_areas_comunes__area_id__disponibilidad_get"];
+        put?: never;
+        post?: never;
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/api/v1/areas-comunes/{area_id}/bloqueos": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        /** Listar Bloqueos */
+        get: operations["listar_bloqueos_api_v1_areas_comunes__area_id__bloqueos_get"];
+        put?: never;
+        /** Crear Bloqueo */
+        post: operations["crear_bloqueo_api_v1_areas_comunes__area_id__bloqueos_post"];
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/api/v1/areas-comunes/bloqueos/{bloqueo_id}/levantar": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        get?: never;
+        put?: never;
+        /** Levantar Bloqueo */
+        post: operations["levantar_bloqueo_api_v1_areas_comunes_bloqueos__bloqueo_id__levantar_post"];
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/api/v1/reservas/configuracion": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        /** Ver Configuracion */
+        get: operations["ver_configuracion_api_v1_reservas_configuracion_get"];
+        /** Cambiar Configuracion */
+        put: operations["cambiar_configuracion_api_v1_reservas_configuracion_put"];
+        post?: never;
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/api/v1/reservas/resumen": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        /** Resumen */
+        get: operations["resumen_api_v1_reservas_resumen_get"];
+        put?: never;
+        post?: never;
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/api/v1/reservas": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        /** Listar */
+        get: operations["listar_api_v1_reservas_get"];
+        put?: never;
+        /** Crear */
+        post: operations["crear_api_v1_reservas_post"];
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/api/v1/reservas/en-nombre-de": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        get?: never;
+        put?: never;
+        /** Crear En Nombre De */
+        post: operations["crear_en_nombre_de_api_v1_reservas_en_nombre_de_post"];
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/api/v1/reservas/{reserva_id}": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        /** Obtener */
+        get: operations["obtener_api_v1_reservas__reserva_id__get"];
+        put?: never;
+        post?: never;
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/api/v1/reservas/{reserva_id}/visto": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        get?: never;
+        put?: never;
+        /** Visto */
+        post: operations["visto_api_v1_reservas__reserva_id__visto_post"];
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/api/v1/reservas/{reserva_id}/cancelar": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        get?: never;
+        put?: never;
+        /** Cancelar */
+        post: operations["cancelar_api_v1_reservas__reserva_id__cancelar_post"];
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/api/v1/reservas/{reserva_id}/aprobar": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        get?: never;
+        put?: never;
+        /** Aprobar */
+        post: operations["aprobar_api_v1_reservas__reserva_id__aprobar_post"];
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/api/v1/reservas/{reserva_id}/rechazar": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        get?: never;
+        put?: never;
+        /** Rechazar */
+        post: operations["rechazar_api_v1_reservas__reserva_id__rechazar_post"];
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
 }
 export type webhooks = Record<string, never>;
 export interface components {
@@ -2121,6 +2415,126 @@ export interface components {
             /** Motivo */
             motivo: string;
         };
+        /** AreaEntrada */
+        AreaEntrada: {
+            /** Nombre */
+            nombre: string;
+            /** Descripcion */
+            descripcion?: string | null;
+            /** Ubicacion */
+            ubicacion: string;
+            /** Capacidad */
+            capacidad: number;
+            /**
+             * Alcance
+             * @enum {string}
+             */
+            alcance: "condominio" | "torre";
+            /** Torre Id */
+            torre_id?: string | null;
+            /**
+             * Estado Operativo
+             * @default activa
+             * @enum {string}
+             */
+            estado_operativo: "activa" | "en_mantenimiento" | "fuera_de_servicio";
+            /**
+             * Requiere Reserva
+             * @default true
+             */
+            requiere_reserva: boolean;
+            /**
+             * Aprobacion
+             * @default automatica
+             * @enum {string}
+             */
+            aprobacion: "automatica" | "manual";
+            /**
+             * Plazo Cancelacion Horas
+             * @default 24
+             */
+            plazo_cancelacion_horas: number;
+            /**
+             * Duracion Min Minutos
+             * @default 60
+             */
+            duracion_min_minutos: number;
+            /**
+             * Duracion Max Minutos
+             * @default 180
+             */
+            duracion_max_minutos: number;
+            /** Condiciones Uso */
+            condiciones_uso?: string | null;
+            /** Horario */
+            horario?: components["schemas"]["AreaHorarioEntrada"][];
+        };
+        /** AreaHorarioEntrada */
+        AreaHorarioEntrada: {
+            /**
+             * Dia Semana
+             * @description 0 = lunes, 6 = domingo
+             */
+            dia_semana: number;
+            /**
+             * Hora Inicio
+             * Format: time
+             */
+            hora_inicio: string;
+            /**
+             * Hora Fin
+             * Format: time
+             */
+            hora_fin: string;
+        };
+        /** AreaSalida */
+        AreaSalida: {
+            /**
+             * Id
+             * Format: uuid
+             */
+            id: string;
+            /** Nombre */
+            nombre: string;
+            /** Descripcion */
+            descripcion: string | null;
+            /** Ubicacion */
+            ubicacion: string;
+            /** Capacidad */
+            capacidad: number;
+            /** Alcance */
+            alcance: string;
+            /** Torre Id */
+            torre_id: string | null;
+            /** Estado Operativo */
+            estado_operativo: string;
+            /** Requiere Reserva */
+            requiere_reserva: boolean;
+            /** Aprobacion */
+            aprobacion: string;
+            /** Plazo Cancelacion Horas */
+            plazo_cancelacion_horas: number;
+            /** Duracion Min Minutos */
+            duracion_min_minutos: number;
+            /** Duracion Max Minutos */
+            duracion_max_minutos: number;
+            /** Condiciones Uso */
+            condiciones_uso: string | null;
+            /** Horario */
+            horario: components["schemas"]["AreaHorarioEntrada"][];
+            /** Fotos */
+            fotos: components["schemas"]["FotoAreaSalida"][];
+            /**
+             * Creada En
+             * Format: date-time
+             */
+            creada_en: string;
+            /**
+             * Actualizada En
+             * Format: date-time
+             */
+            actualizada_en: string;
+        };
         /** AsignarTipo */
         AsignarTipo: {
             /** Tipo Departamento Id */
@@ -2229,6 +2643,11 @@ export interface components {
              * @default []
              */
             archivos: string[];
+        };
+        /** Body_subir_foto_api_v1_areas_comunes__area_id__fotos_post */
+        Body_subir_foto_api_v1_areas_comunes__area_id__fotos_post: {
+            /** Foto */
+            foto: string;
         };
         /** CambiarPasswordEntrada */
         CambiarPasswordEntrada: {
@@ -2716,6 +3135,20 @@ export interface components {
             torres: components["schemas"]["TorreSalida"][];
             /** Sin Torre */
             sin_torre: number;
+        };
+        /** FotoAreaSalida */
+        FotoAreaSalida: {
+            /**
+             * Id
+             * Format: uuid
+             */
+            id: string;
+            /** Nombre Archivo */
+            nombre_archivo: string;
+            /** Tipo */
+            tipo: string;
+            /** Orden */
+            orden: number;
         };
         /** GastoActualizar */
         GastoActualizar: {
@@ -3598,6 +4031,245 @@ export interface components {
             por_departamento: components["schemas"]["RecaudacionDepartamento"][];
             /** Detalle */
             detalle: components["schemas"]["RecaudacionDetalle"][];
+        };
+        /** ReservaBloqueoEntrada */
+        ReservaBloqueoEntrada: {
+            /**
+             * Fecha
+             * Format: date
+             */
+            fecha: string;
+            /**
+             * Hora Inicio
+             * Format: time
+             */
+            hora_inicio: string;
+            /**
+             * Hora Fin
+             * Format: time
+             */
+            hora_fin: string;
+            /** Motivo */
+            motivo: string;
+        };
+        /** ReservaBloqueoSalida */
+        ReservaBloqueoSalida: {
+            /**
+             * Id
+             * Format: uuid
+             */
+            id: string;
+            /**
+             * Area Id
+             * Format: uuid
+             */
+            area_id: string;
+            /**
+             * Fecha
+             * Format: date
+             */
+            fecha: string;
+            /**
+             * Hora Inicio
+             * Format: time
+             */
+            hora_inicio: string;
+            /**
+             * Hora Fin
+             * Format: time
+             */
+            hora_fin: string;
+            /** Motivo */
+            motivo: string;
+            /** Levantado En */
+            levantado_en: string | null;
+        };
+        /** ReservaCancelarEntrada */
+        ReservaCancelarEntrada: {
+            /** Motivo */
+            motivo?: string | null;
+        };
+        /** ReservaConfiguracionEntrada */
+        ReservaConfiguracionEntrada: {
+            /** Max Activas */
+            max_activas: number;
+            /** Max Mensuales */
+            max_mensuales: number;
+        };
+        /** ReservaConfiguracionSalida */
+        ReservaConfiguracionSalida: {
+            /** Max Activas */
+            max_activas: number;
+            /** Max Mensuales */
+            max_mensuales: number;
+        };
+        /** ReservaDisponibilidadSalida */
+        ReservaDisponibilidadSalida: {
+            /**
+             * Area Id
+             * Format: uuid
+             */
+            area_id: string;
+            /**
+             * Fecha
+             * Format: date
+             */
+            fecha: string;
+            /** Franjas */
+            franjas: components["schemas"]["ReservaFranjaSalida"][];
+        };
+        /** ReservaEnNombreEntrada */
+        ReservaEnNombreEntrada: {
+            /**
+             * Area Id
+             * Format: uuid
+             */
+            area_id: string;
+            /**
+             * Fecha
+             * Format: date
+             */
+            fecha: string;
+            /**
+             * Hora Inicio
+             * Format: time
+             */
+            hora_inicio: string;
+            /**
+             * Hora Fin
+             * Format: time
+             */
+            hora_fin: string;
+            /** Personas */
+            personas: number;
+            /**
+             * Persona Id
+             * Format: uuid
+             */
+            persona_id: string;
+            /** Clave Idempotencia */
+            clave_idempotencia: string;
+            /**
+             * Departamento Id
+             * Format: uuid
+             */
+            departamento_id: string;
+        };
+        /** ReservaEntrada */
+        ReservaEntrada: {
+            /**
+             * Area Id
+             * Format: uuid
+             */
+            area_id: string;
+            /**
+             * Fecha
+             * Format: date
+             */
+            fecha: string;
+            /**
+             * Hora Inicio
+             * Format: time
+             */
+            hora_inicio: string;
+            /**
+             * Hora Fin
+             * Format: time
+             */
+            hora_fin: string;
+            /** Personas */
+            personas: number;
+            /**
+             * Persona Id
+             * Format: uuid
+             */
+            persona_id: string;
+            /** Clave Idempotencia */
+            clave_idempotencia: string;
+        };
+        /** ReservaFranjaSalida */
+        ReservaFranjaSalida: {
+            /**
+             * Inicio
+             * Format: time
+             */
+            inicio: string;
+            /**
+             * Fin
+             * Format: time
+             */
+            fin: string;
+            /** Estado */
+            estado: string;
+        };
+        /** ReservaRechazarEntrada */
+        ReservaRechazarEntrada: {
+            /** Motivo */
+            motivo: string;
+        };
+        /** ReservaResumenSalida */
+        ReservaResumenSalida: {
+            /** Avisos Pendientes */
+            avisos_pendientes: number;
+        };
+        /** ReservaSalida */
+        ReservaSalida: {
+            /**
+             * Id
+             * Format: uuid
+             */
+            id: string;
+            /**
+             * Area Id
+             * Format: uuid
+             */
+            area_id: string;
+            /**
+             * Departamento Id
+             * Format: uuid
+             */
+            departamento_id: string;
+            /**
+             * Persona Id
+             * Format: uuid
+             */
+            persona_id: string;
+            /**
+             * Fecha
+             * Format: date
+             */
+            fecha: string;
+            /**
+             * Hora Inicio
+             * Format: time
+             */
+            hora_inicio: string;
+            /**
+             * Hora Fin
+             * Format: time
+             */
+            hora_fin: string;
+            /** Personas */
+            personas: number;
+            /** Estado */
+            estado: string;
+            /** Estado Guardado */
+            estado_guardado: string;
+            /** Cancelada Por */
+            cancelada_por: string | null;
+            /** Motivo */
+            motivo: string | null;
+            /** En Nombre De */
+            en_nombre_de: boolean;
+            /** Notificacion Pendiente */
+            notificacion_pendiente: boolean;
+            /**
+             * Creada En
+             * Format: date-time
+             */
+            creada_en: string;
+            /** Resuelta En */
+            resuelta_en: string | null;
         };
         /** ResumenFinancieroSalida */
         ResumenFinancieroSalida: {
@@ -8889,6 +9561,702 @@ export interface operations {
                 };
                 content: {
                     "application/json": components["schemas"]["ComunicadoDetalle"];
+                };
+            };
+            /** @description Validation Error */
+            422: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["HTTPValidationError"];
+                };
+            };
+        };
+    };
+    listar_api_v1_areas_comunes_get: {
+        parameters: {
+            query?: {
+                estado_operativo?: string | null;
+                alcance?: string | null;
+            };
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            /** @description Successful Response */
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["AreaSalida"][];
+                };
+            };
+            /** @description Validation Error */
+            422: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["HTTPValidationError"];
+                };
+            };
+        };
+    };
+    crear_api_v1_areas_comunes_post: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        requestBody: {
+            content: {
+                "application/json": components["schemas"]["AreaEntrada"];
+            };
+        };
+        responses: {
+            /** @description Successful Response */
+            201: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["AreaSalida"];
+                };
+            };
+            /** @description Validation Error */
+            422: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["HTTPValidationError"];
+                };
+            };
+        };
+    };
+    descargar_foto_api_v1_areas_comunes_fotos__foto_id__contenido_get: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path: {
+                foto_id: string;
+            };
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            /** @description Successful Response */
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": unknown;
+                };
+            };
+            /** @description Validation Error */
+            422: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["HTTPValidationError"];
+                };
+            };
+        };
+    };
+    obtener_api_v1_areas_comunes__area_id__get: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path: {
+                area_id: string;
+            };
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            /** @description Successful Response */
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["AreaSalida"];
+                };
+            };
+            /** @description Validation Error */
+            422: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["HTTPValidationError"];
+                };
+            };
+        };
+    };
+    actualizar_api_v1_areas_comunes__area_id__put: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path: {
+                area_id: string;
+            };
+            cookie?: never;
+        };
+        requestBody: {
+            content: {
+                "application/json": components["schemas"]["AreaEntrada"];
+            };
+        };
+        responses: {
+            /** @description Successful Response */
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["AreaSalida"];
+                };
+            };
+            /** @description Validation Error */
+            422: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["HTTPValidationError"];
+                };
+            };
+        };
+    };
+    subir_foto_api_v1_areas_comunes__area_id__fotos_post: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path: {
+                area_id: string;
+            };
+            cookie?: never;
+        };
+        requestBody: {
+            content: {
+                "multipart/form-data": components["schemas"]["Body_subir_foto_api_v1_areas_comunes__area_id__fotos_post"];
+            };
+        };
+        responses: {
+            /** @description Successful Response */
+            201: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["FotoAreaSalida"];
+                };
+            };
+            /** @description Validation Error */
+            422: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["HTTPValidationError"];
+                };
+            };
+        };
+    };
+    quitar_foto_api_v1_areas_comunes__area_id__fotos__foto_id__delete: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path: {
+                area_id: string;
+                foto_id: string;
+            };
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            /** @description Successful Response */
+            204: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content?: never;
+            };
+            /** @description Validation Error */
+            422: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["HTTPValidationError"];
+                };
+            };
+        };
+    };
+    disponibilidad_api_v1_areas_comunes__area_id__disponibilidad_get: {
+        parameters: {
+            query: {
+                fecha: string;
+            };
+            header?: never;
+            path: {
+                area_id: string;
+            };
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            /** @description Successful Response */
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["ReservaDisponibilidadSalida"];
+                };
+            };
+            /** @description Validation Error */
+            422: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["HTTPValidationError"];
+                };
+            };
+        };
+    };
+    listar_bloqueos_api_v1_areas_comunes__area_id__bloqueos_get: {
+        parameters: {
+            query?: {
+                solo_activos?: boolean;
+            };
+            header?: never;
+            path: {
+                area_id: string;
+            };
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            /** @description Successful Response */
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["ReservaBloqueoSalida"][];
+                };
+            };
+            /** @description Validation Error */
+            422: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["HTTPValidationError"];
+                };
+            };
+        };
+    };
+    crear_bloqueo_api_v1_areas_comunes__area_id__bloqueos_post: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path: {
+                area_id: string;
+            };
+            cookie?: never;
+        };
+        requestBody: {
+            content: {
+                "application/json": components["schemas"]["ReservaBloqueoEntrada"];
+            };
+        };
+        responses: {
+            /** @description Successful Response */
+            201: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["ReservaBloqueoSalida"];
+                };
+            };
+            /** @description Validation Error */
+            422: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["HTTPValidationError"];
+                };
+            };
+        };
+    };
+    levantar_bloqueo_api_v1_areas_comunes_bloqueos__bloqueo_id__levantar_post: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path: {
+                bloqueo_id: string;
+            };
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            /** @description Successful Response */
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["ReservaBloqueoSalida"];
+                };
+            };
+            /** @description Validation Error */
+            422: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["HTTPValidationError"];
+                };
+            };
+        };
+    };
+    ver_configuracion_api_v1_reservas_configuracion_get: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            /** @description Successful Response */
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["ReservaConfiguracionSalida"];
+                };
+            };
+        };
+    };
+    cambiar_configuracion_api_v1_reservas_configuracion_put: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        requestBody: {
+            content: {
+                "application/json": components["schemas"]["ReservaConfiguracionEntrada"];
+            };
+        };
+        responses: {
+            /** @description Successful Response */
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["ReservaConfiguracionSalida"];
+                };
+            };
+            /** @description Validation Error */
+            422: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["HTTPValidationError"];
+                };
+            };
+        };
+    };
+    resumen_api_v1_reservas_resumen_get: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            /** @description Successful Response */
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["ReservaResumenSalida"];
+                };
+            };
+        };
+    };
+    listar_api_v1_reservas_get: {
+        parameters: {
+            query?: {
+                area_id?: string | null;
+                departamento_id?: string | null;
+                estado?: string | null;
+                desde?: string | null;
+                hasta?: string | null;
+            };
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            /** @description Successful Response */
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["ReservaSalida"][];
+                };
+            };
+            /** @description Validation Error */
+            422: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["HTTPValidationError"];
+                };
+            };
+        };
+    };
+    crear_api_v1_reservas_post: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        requestBody: {
+            content: {
+                "application/json": components["schemas"]["ReservaEntrada"];
+            };
+        };
+        responses: {
+            /** @description Successful Response */
+            201: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["ReservaSalida"];
+                };
+            };
+            /** @description Validation Error */
+            422: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["HTTPValidationError"];
+                };
+            };
+        };
+    };
+    crear_en_nombre_de_api_v1_reservas_en_nombre_de_post: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        requestBody: {
+            content: {
+                "application/json": components["schemas"]["ReservaEnNombreEntrada"];
+            };
+        };
+        responses: {
+            /** @description Successful Response */
+            201: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["ReservaSalida"];
+                };
+            };
+            /** @description Validation Error */
+            422: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["HTTPValidationError"];
+                };
+            };
+        };
+    };
+    obtener_api_v1_reservas__reserva_id__get: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path: {
+                reserva_id: string;
+            };
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            /** @description Successful Response */
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["ReservaSalida"];
+                };
+            };
+            /** @description Validation Error */
+            422: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["HTTPValidationError"];
+                };
+            };
+        };
+    };
+    visto_api_v1_reservas__reserva_id__visto_post: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path: {
+                reserva_id: string;
+            };
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            /** @description Successful Response */
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["ReservaSalida"];
+                };
+            };
+            /** @description Validation Error */
+            422: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["HTTPValidationError"];
+                };
+            };
+        };
+    };
+    cancelar_api_v1_reservas__reserva_id__cancelar_post: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path: {
+                reserva_id: string;
+            };
+            cookie?: never;
+        };
+        requestBody?: {
+            content: {
+                "application/json": components["schemas"]["ReservaCancelarEntrada"] | null;
+            };
+        };
+        responses: {
+            /** @description Successful Response */
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["ReservaSalida"];
+                };
+            };
+            /** @description Validation Error */
+            422: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["HTTPValidationError"];
+                };
+            };
+        };
+    };
+    aprobar_api_v1_reservas__reserva_id__aprobar_post: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path: {
+                reserva_id: string;
+            };
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            /** @description Successful Response */
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["ReservaSalida"];
+                };
+            };
+            /** @description Validation Error */
+            422: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["HTTPValidationError"];
+                };
+            };
+        };
+    };
+    rechazar_api_v1_reservas__reserva_id__rechazar_post: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path: {
+                reserva_id: string;
+            };
+            cookie?: never;
+        };
+        requestBody: {
+            content: {
+                "application/json": components["schemas"]["ReservaRechazarEntrada"];
+            };
+        };
+        responses: {
+            /** @description Successful Response */
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["ReservaSalida"];
                 };
             };
             /** @description Validation Error */
