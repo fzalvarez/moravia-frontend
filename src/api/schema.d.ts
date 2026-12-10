@@ -21,6 +21,23 @@ export interface paths {
         patch?: never;
         trace?: never;
     };
+    "/api/v1/instancia": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        /** Instancia */
+        get: operations["instancia_api_v1_instancia_get"];
+        put?: never;
+        post?: never;
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
     "/api/v1/auth/login": {
         parameters: {
             query?: never;
@@ -83,6 +100,23 @@ export interface paths {
         put?: never;
         /** Activar */
         post: operations["activar_api_v1_auth_activar_post"];
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/api/v1/auth/cambiar-password": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        get?: never;
+        put?: never;
+        /** Cambiar Password */
+        post: operations["cambiar_password_api_v1_auth_cambiar_password_post"];
         delete?: never;
         options?: never;
         head?: never;
@@ -1372,7 +1406,10 @@ export interface paths {
             path?: never;
             cookie?: never;
         };
-        /** Obtener Politica */
+        /**
+         * Obtener Politica
+         * @description La regla es del condominio: la leen también las cuentas de departamento (D-069).
+         */
         get: operations["obtener_politica_api_v1_multas_politica_get"];
         /** Fijar Politica */
         put: operations["fijar_politica_api_v1_multas_politica_put"];
@@ -1571,6 +1608,161 @@ export interface paths {
         patch?: never;
         trace?: never;
     };
+    "/api/v1/solicitudes/configuracion": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        /** Obtener Configuracion */
+        get: operations["obtener_configuracion_api_v1_solicitudes_configuracion_get"];
+        /** Actualizar Configuracion */
+        put: operations["actualizar_configuracion_api_v1_solicitudes_configuracion_put"];
+        post?: never;
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/api/v1/solicitudes/resumen": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        /** Resumen */
+        get: operations["resumen_api_v1_solicitudes_resumen_get"];
+        put?: never;
+        post?: never;
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/api/v1/solicitudes/adjuntos/{adjunto_id}/contenido": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        /** Descargar Adjunto */
+        get: operations["descargar_adjunto_api_v1_solicitudes_adjuntos__adjunto_id__contenido_get"];
+        put?: never;
+        post?: never;
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/api/v1/solicitudes": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        /** Listar */
+        get: operations["listar_api_v1_solicitudes_get"];
+        put?: never;
+        /** Crear */
+        post: operations["crear_api_v1_solicitudes_post"];
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/api/v1/solicitudes/{solicitud_id}": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        /** Obtener */
+        get: operations["obtener_api_v1_solicitudes__solicitud_id__get"];
+        put?: never;
+        post?: never;
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/api/v1/solicitudes/{solicitud_id}/leido": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        get?: never;
+        put?: never;
+        /** Marcar Leido */
+        post: operations["marcar_leido_api_v1_solicitudes__solicitud_id__leido_post"];
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/api/v1/solicitudes/{solicitud_id}/mensajes": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        get?: never;
+        put?: never;
+        /** Responder */
+        post: operations["responder_api_v1_solicitudes__solicitud_id__mensajes_post"];
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/api/v1/solicitudes/{solicitud_id}/en-atencion": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        get?: never;
+        put?: never;
+        /** En Atencion */
+        post: operations["en_atencion_api_v1_solicitudes__solicitud_id__en_atencion_post"];
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/api/v1/solicitudes/{solicitud_id}/cerrar": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        get?: never;
+        put?: never;
+        /** Cerrar */
+        post: operations["cerrar_api_v1_solicitudes__solicitud_id__cerrar_post"];
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
 }
 export type webhooks = Record<string, never>;
 export interface components {
@@ -1756,6 +1948,45 @@ export interface components {
         Body_adjuntar_a_pago_api_v1_pagos_proveedor__pago_id__adjuntos_post: {
             /** Archivo */
             archivo: string;
+        };
+        /** Body_crear_api_v1_solicitudes_post */
+        Body_crear_api_v1_solicitudes_post: {
+            /** Categoria */
+            categoria: string;
+            /** Asunto */
+            asunto: string;
+            /** Descripcion */
+            descripcion: string;
+            /** Remitente Persona Id */
+            remitente_persona_id?: string | null;
+            /** Clave Idempotencia */
+            clave_idempotencia?: string | null;
+            /**
+             * Archivos
+             * @default []
+             */
+            archivos: string[];
+        };
+        /** Body_responder_api_v1_solicitudes__solicitud_id__mensajes_post */
+        Body_responder_api_v1_solicitudes__solicitud_id__mensajes_post: {
+            /** Cuerpo */
+            cuerpo?: string | null;
+            /** Remitente Persona Id */
+            remitente_persona_id?: string | null;
+            /** Clave Idempotencia */
+            clave_idempotencia?: string | null;
+            /**
+             * Archivos
+             * @default []
+             */
+            archivos: string[];
+        };
+        /** CambiarPasswordEntrada */
+        CambiarPasswordEntrada: {
+            /** Password Actual */
+            password_actual: string;
+            /** Password Nueva */
+            password_nueva: string;
         };
         /** CategoriaActualizar */
         CategoriaActualizar: {
@@ -2224,6 +2455,15 @@ export interface components {
             tipo_departamento_id: string;
             /** Importe */
             importe: string;
+        };
+        /** InstanciaSalida */
+        InstanciaSalida: {
+            /** Slug */
+            slug: string | null;
+            /** Nombre */
+            nombre: string | null;
+            /** Version */
+            version: string;
         };
         /** LecturaEntrada */
         LecturaEntrada: {
@@ -3012,6 +3252,154 @@ export interface components {
             /** Movimientos */
             movimientos: components["schemas"]["MovimientoSalida"][];
         };
+        /** SolicitudAdjuntoSalida */
+        SolicitudAdjuntoSalida: {
+            /**
+             * Id
+             * Format: uuid
+             */
+            id: string;
+            /** Nombre Archivo */
+            nombre_archivo: string;
+            /** Tipo Contenido */
+            tipo_contenido: string;
+            /** Tamano */
+            tamano: number;
+        };
+        /** SolicitudAdvertenciaSalida */
+        SolicitudAdvertenciaSalida: {
+            /** Codigo */
+            codigo: string;
+            /** Solicitudes */
+            solicitudes: string[];
+        };
+        /**
+         * SolicitudConfiguracionEntrada
+         * @description Límites: 1 a 50 abiertas y nuevas en 24 h; 1 a 10 adjuntos por mensaje;
+         *     1 a 100 mensajes por hora (data-model: solicitud_configuracion).
+         */
+        SolicitudConfiguracionEntrada: {
+            /** Max Abiertas */
+            max_abiertas: number;
+            /** Max Nuevas 24H */
+            max_nuevas_24h: number;
+            /** Max Adjuntos Mensaje */
+            max_adjuntos_mensaje: number;
+            /** Max Mensajes Hora */
+            max_mensajes_hora: number;
+        };
+        /** SolicitudConfiguracionSalida */
+        SolicitudConfiguracionSalida: {
+            /** Max Abiertas */
+            max_abiertas: number;
+            /** Max Nuevas 24H */
+            max_nuevas_24h: number;
+            /** Max Adjuntos Mensaje */
+            max_adjuntos_mensaje: number;
+            /** Max Mensajes Hora */
+            max_mensajes_hora: number;
+        };
+        /** SolicitudDetalle */
+        SolicitudDetalle: {
+            /**
+             * Id
+             * Format: uuid
+             */
+            id: string;
+            /** Codigo */
+            codigo: string;
+            /** Categoria */
+            categoria: string;
+            /** Asunto */
+            asunto: string;
+            /** Estado */
+            estado: string;
+            /** Departamento Codigo */
+            departamento_codigo?: string | null;
+            /**
+             * Creada En
+             * Format: date-time
+             */
+            creada_en: string;
+            /**
+             * Ultima Actividad En
+             * Format: date-time
+             */
+            ultima_actividad_en: string;
+            /** Pendiente Lectura */
+            pendiente_lectura: boolean;
+            /** Descripcion */
+            descripcion: string;
+            /** Mensajes */
+            mensajes: components["schemas"]["SolicitudMensajeSalida"][];
+            /** Cerrada Por */
+            cerrada_por: string | null;
+            /** Cerrada En */
+            cerrada_en: string | null;
+            /**
+             * Advertencias
+             * @default []
+             */
+            advertencias: components["schemas"]["SolicitudAdvertenciaSalida"][];
+        };
+        /** SolicitudMensajeSalida */
+        SolicitudMensajeSalida: {
+            /**
+             * Id
+             * Format: uuid
+             */
+            id: string;
+            /** Autor */
+            autor: string;
+            /** Remitente Nombre */
+            remitente_nombre: string | null;
+            /** Cuerpo */
+            cuerpo: string;
+            /**
+             * Creado En
+             * Format: date-time
+             */
+            creado_en: string;
+            /** Adjuntos */
+            adjuntos: components["schemas"]["SolicitudAdjuntoSalida"][];
+        };
+        /** SolicitudResumen */
+        SolicitudResumen: {
+            /**
+             * Id
+             * Format: uuid
+             */
+            id: string;
+            /** Codigo */
+            codigo: string;
+            /** Categoria */
+            categoria: string;
+            /** Asunto */
+            asunto: string;
+            /** Estado */
+            estado: string;
+            /** Departamento Codigo */
+            departamento_codigo?: string | null;
+            /**
+             * Creada En
+             * Format: date-time
+             */
+            creada_en: string;
+            /**
+             * Ultima Actividad En
+             * Format: date-time
+             */
+            ultima_actividad_en: string;
+            /** Pendiente Lectura */
+            pendiente_lectura: boolean;
+        };
+        /** SolicitudResumenSalida */
+        SolicitudResumenSalida: {
+            /** Abiertas */
+            abiertas: number;
+            /** Pendientes Lectura */
+            pendientes_lectura: number;
+        };
         /** TipoActualizar */
         TipoActualizar: {
             /** Codigo */
@@ -3383,6 +3771,26 @@ export interface operations {
             };
         };
     };
+    instancia_api_v1_instancia_get: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            /** @description Successful Response */
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["InstanciaSalida"];
+                };
+            };
+        };
+    };
     login_api_v1_auth_login_post: {
         parameters: {
             query?: never;
@@ -3495,6 +3903,39 @@ export interface operations {
                     [name: string]: unknown;
                 };
                 content?: never;
+            };
+            /** @description Validation Error */
+            422: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["HTTPValidationError"];
+                };
+            };
+        };
+    };
+    cambiar_password_api_v1_auth_cambiar_password_post: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        requestBody: {
+            content: {
+                "application/json": components["schemas"]["CambiarPasswordEntrada"];
+            };
+        };
+        responses: {
+            /** @description Successful Response */
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["TokenSalida"];
+                };
             };
             /** @description Validation Error */
             422: {
@@ -7201,6 +7642,334 @@ export interface operations {
                 };
                 content: {
                     "application/json": components["schemas"]["AvisoSalida"];
+                };
+            };
+            /** @description Validation Error */
+            422: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["HTTPValidationError"];
+                };
+            };
+        };
+    };
+    obtener_configuracion_api_v1_solicitudes_configuracion_get: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            /** @description Successful Response */
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["SolicitudConfiguracionSalida"];
+                };
+            };
+        };
+    };
+    actualizar_configuracion_api_v1_solicitudes_configuracion_put: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        requestBody: {
+            content: {
+                "application/json": components["schemas"]["SolicitudConfiguracionEntrada"];
+            };
+        };
+        responses: {
+            /** @description Successful Response */
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["SolicitudConfiguracionSalida"];
+                };
+            };
+            /** @description Validation Error */
+            422: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["HTTPValidationError"];
+                };
+            };
+        };
+    };
+    resumen_api_v1_solicitudes_resumen_get: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            /** @description Successful Response */
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["SolicitudResumenSalida"];
+                };
+            };
+        };
+    };
+    descargar_adjunto_api_v1_solicitudes_adjuntos__adjunto_id__contenido_get: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path: {
+                adjunto_id: string;
+            };
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            /** @description Successful Response */
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": unknown;
+                };
+            };
+            /** @description Validation Error */
+            422: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["HTTPValidationError"];
+                };
+            };
+        };
+    };
+    listar_api_v1_solicitudes_get: {
+        parameters: {
+            query?: {
+                estado?: string | null;
+                categoria?: string | null;
+            };
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            /** @description Successful Response */
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["SolicitudResumen"][];
+                };
+            };
+            /** @description Validation Error */
+            422: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["HTTPValidationError"];
+                };
+            };
+        };
+    };
+    crear_api_v1_solicitudes_post: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        requestBody: {
+            content: {
+                "multipart/form-data": components["schemas"]["Body_crear_api_v1_solicitudes_post"];
+            };
+        };
+        responses: {
+            /** @description Successful Response */
+            201: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["SolicitudDetalle"];
+                };
+            };
+            /** @description Validation Error */
+            422: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["HTTPValidationError"];
+                };
+            };
+        };
+    };
+    obtener_api_v1_solicitudes__solicitud_id__get: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path: {
+                solicitud_id: string;
+            };
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            /** @description Successful Response */
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["SolicitudDetalle"];
+                };
+            };
+            /** @description Validation Error */
+            422: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["HTTPValidationError"];
+                };
+            };
+        };
+    };
+    marcar_leido_api_v1_solicitudes__solicitud_id__leido_post: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path: {
+                solicitud_id: string;
+            };
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            /** @description Successful Response */
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["SolicitudDetalle"];
+                };
+            };
+            /** @description Validation Error */
+            422: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["HTTPValidationError"];
+                };
+            };
+        };
+    };
+    responder_api_v1_solicitudes__solicitud_id__mensajes_post: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path: {
+                solicitud_id: string;
+            };
+            cookie?: never;
+        };
+        requestBody?: {
+            content: {
+                "multipart/form-data": components["schemas"]["Body_responder_api_v1_solicitudes__solicitud_id__mensajes_post"];
+            };
+        };
+        responses: {
+            /** @description Successful Response */
+            201: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["SolicitudMensajeSalida"];
+                };
+            };
+            /** @description Validation Error */
+            422: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["HTTPValidationError"];
+                };
+            };
+        };
+    };
+    en_atencion_api_v1_solicitudes__solicitud_id__en_atencion_post: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path: {
+                solicitud_id: string;
+            };
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            /** @description Successful Response */
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["SolicitudDetalle"];
+                };
+            };
+            /** @description Validation Error */
+            422: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["HTTPValidationError"];
+                };
+            };
+        };
+    };
+    cerrar_api_v1_solicitudes__solicitud_id__cerrar_post: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path: {
+                solicitud_id: string;
+            };
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            /** @description Successful Response */
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["SolicitudDetalle"];
                 };
             };
             /** @description Validation Error */
