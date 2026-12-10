@@ -14,7 +14,7 @@ const columnas: Columna<SolicitudResumen>[] = [
   {
     titulo: "Código",
     celda: (s) => (
-      <span className="flex items-center gap-2 font-mono text-[13px] font-semibold text-gray-900">
+      <span className="flex items-center gap-2 whitespace-nowrap font-mono text-[13px] font-semibold text-gray-900">
         {s.codigo}
         {s.pendiente_lectura && <Etiqueta tono="ambar">Nuevo mensaje</Etiqueta>}
       </span>

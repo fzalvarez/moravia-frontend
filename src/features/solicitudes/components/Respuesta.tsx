@@ -33,7 +33,9 @@ export function Respuesta({ solicitudId }: { solicitudId: string }) {
 
   const agregar = (lista: FileList | null) => {
     if (!lista) return;
-    setArchivos((actuales) => [...actuales, ...Array.from(lista)]);
+    // Se copia antes de vaciar el input: el actualizador de React puede ejecutarse después.
+    const nuevos = Array.from(lista);
+    setArchivos((actuales) => [...actuales, ...nuevos]);
     if (input.current) input.current.value = "";
   };
 
