@@ -1643,6 +1643,26 @@ export interface paths {
         patch?: never;
         trace?: never;
     };
+    "/api/v1/solicitudes/parametros": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        /**
+         * Parametros
+         * @description Parámetros vigentes que necesita el portal, sin acceso a la configuración (TD-030).
+         */
+        get: operations["parametros_api_v1_solicitudes_parametros_get"];
+        put?: never;
+        post?: never;
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
     "/api/v1/solicitudes/adjuntos/{adjunto_id}/contenido": {
         parameters: {
             query?: never;
@@ -1757,6 +1777,219 @@ export interface paths {
         put?: never;
         /** Cerrar */
         post: operations["cerrar_api_v1_solicitudes__solicitud_id__cerrar_post"];
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/api/v1/comunicados/resumen": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        /** Resumen */
+        get: operations["resumen_api_v1_comunicados_resumen_get"];
+        put?: never;
+        post?: never;
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/api/v1/comunicados/parametros": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        /**
+         * Parametros
+         * @description Parámetros que el portal necesita para publicar y explicar bloqueos. No es la configuración de moderación.
+         */
+        get: operations["parametros_api_v1_comunicados_parametros_get"];
+        put?: never;
+        post?: never;
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/api/v1/comunicados/fotos/{foto_id}/contenido": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        /** Descargar Foto */
+        get: operations["descargar_foto_api_v1_comunicados_fotos__foto_id__contenido_get"];
+        put?: never;
+        post?: never;
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/api/v1/comunicados/configuracion": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        /** Ver Configuracion */
+        get: operations["ver_configuracion_api_v1_comunicados_configuracion_get"];
+        /** Cambiar Configuracion */
+        put: operations["cambiar_configuracion_api_v1_comunicados_configuracion_put"];
+        post?: never;
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/api/v1/comunicados/suspensiones": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        /** Listar Suspensiones */
+        get: operations["listar_suspensiones_api_v1_comunicados_suspensiones_get"];
+        put?: never;
+        /** Suspender */
+        post: operations["suspender_api_v1_comunicados_suspensiones_post"];
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/api/v1/comunicados/suspensiones/{suspension_id}/levantar": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        get?: never;
+        put?: never;
+        /** Levantar */
+        post: operations["levantar_api_v1_comunicados_suspensiones__suspension_id__levantar_post"];
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/api/v1/comunicados": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        /** Listar */
+        get: operations["listar_api_v1_comunicados_get"];
+        put?: never;
+        /** Publicar */
+        post: operations["publicar_api_v1_comunicados_post"];
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/api/v1/comunicados/{comunicado_id}": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        /** Obtener */
+        get: operations["obtener_api_v1_comunicados__comunicado_id__get"];
+        put?: never;
+        post?: never;
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/api/v1/comunicados/{comunicado_id}/leido": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        get?: never;
+        put?: never;
+        /** Marcar Leido */
+        post: operations["marcar_leido_api_v1_comunicados__comunicado_id__leido_post"];
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/api/v1/comunicados/{comunicado_id}/aprobar": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        get?: never;
+        put?: never;
+        /** Aprobar */
+        post: operations["aprobar_api_v1_comunicados__comunicado_id__aprobar_post"];
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/api/v1/comunicados/{comunicado_id}/rechazar": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        get?: never;
+        put?: never;
+        /** Rechazar */
+        post: operations["rechazar_api_v1_comunicados__comunicado_id__rechazar_post"];
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/api/v1/comunicados/{comunicado_id}/retirar": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        get?: never;
+        put?: never;
+        /**
+         * Retirar
+         * @description Autor: sin cuerpo. Administración: `{motivo}` obligatorio.
+         */
+        post: operations["retirar_api_v1_comunicados__comunicado_id__retirar_post"];
         delete?: never;
         options?: never;
         head?: never;
@@ -1967,6 +2200,22 @@ export interface components {
              */
             archivos: string[];
         };
+        /** Body_publicar_api_v1_comunicados_post */
+        Body_publicar_api_v1_comunicados_post: {
+            /** Asunto */
+            asunto: string;
+            /** Cuerpo */
+            cuerpo: string;
+            /** Remitente Persona Id */
+            remitente_persona_id?: string | null;
+            /** Clave Idempotencia */
+            clave_idempotencia?: string | null;
+            /**
+             * Fotos
+             * @default []
+             */
+            fotos: string[];
+        };
         /** Body_responder_api_v1_solicitudes__solicitud_id__mensajes_post */
         Body_responder_api_v1_solicitudes__solicitud_id__mensajes_post: {
             /** Cuerpo */
@@ -2034,6 +2283,159 @@ export interface components {
          * @enum {string}
          */
         CodigoRol: "administrador" | "junta_directiva" | "personal_operativo" | "departamento";
+        /**
+         * ComunicadoConfiguracionEntrada
+         * @description PUT de la configuración: reemplaza los cinco valores (D-092, D-093).
+         */
+        ComunicadoConfiguracionEntrada: {
+            /** Max 24H */
+            max_24h: number;
+            /** Max Vigentes */
+            max_vigentes: number;
+            /** Max Fotos */
+            max_fotos: number;
+            /** Vigencia Dias */
+            vigencia_dias: number;
+            /** Requiere Aprobacion */
+            requiere_aprobacion: boolean;
+        };
+        /** ComunicadoConfiguracionSalida */
+        ComunicadoConfiguracionSalida: {
+            /** Max 24H */
+            max_24h: number;
+            /** Max Vigentes */
+            max_vigentes: number;
+            /** Max Fotos */
+            max_fotos: number;
+            /** Vigencia Dias */
+            vigencia_dias: number;
+            /** Requiere Aprobacion */
+            requiere_aprobacion: boolean;
+        };
+        /** ComunicadoDetalle */
+        ComunicadoDetalle: {
+            /**
+             * Id
+             * Format: uuid
+             */
+            id: string;
+            /** Torre */
+            torre: string | null;
+            /** Departamento Codigo */
+            departamento_codigo: string;
+            /** Remitente Nombre */
+            remitente_nombre: string;
+            /** Asunto */
+            asunto: string;
+            /** Estado */
+            estado: string;
+            /** Vencido */
+            vencido: boolean;
+            /** Publicado En */
+            publicado_en: string | null;
+            /** Vence En */
+            vence_en: string | null;
+            /**
+             * Creado En
+             * Format: date-time
+             */
+            creado_en: string;
+            /** Propio */
+            propio: boolean;
+            /** Leido */
+            leido: boolean | null;
+            /** Cuerpo */
+            cuerpo: string;
+            /** Fotos */
+            fotos: components["schemas"]["ComunicadoFotoSalida"][];
+            /** Motivo Rechazo */
+            motivo_rechazo: string | null;
+            /** Retirado Por */
+            retirado_por: string | null;
+            /** Motivo Retiro */
+            motivo_retiro: string | null;
+        };
+        /** ComunicadoFotoSalida */
+        ComunicadoFotoSalida: {
+            /**
+             * Id
+             * Format: uuid
+             */
+            id: string;
+            /** Nombre Archivo */
+            nombre_archivo: string;
+            /** Tipo Contenido */
+            tipo_contenido: string;
+            /** Tamano */
+            tamano: number;
+        };
+        /**
+         * ComunicadoMotivoEntrada
+         * @description Motivo de rechazo o de retiro por la administración (obligatorio en ambos; el servicio lo valida).
+         */
+        ComunicadoMotivoEntrada: {
+            /** Motivo */
+            motivo?: string | null;
+        };
+        /** ComunicadoParametrosSalida */
+        ComunicadoParametrosSalida: {
+            /** Max Fotos */
+            max_fotos: number;
+            /** Requiere Aprobacion */
+            requiere_aprobacion: boolean;
+            /** Vigencia Dias */
+            vigencia_dias: number;
+            /** Puede Ver */
+            puede_ver: boolean;
+            /** Puede Publicar */
+            puede_publicar: boolean;
+            /** Motivo Bloqueo */
+            motivo_bloqueo: string | null;
+            /** Suspendida Hasta */
+            suspendida_hasta: string | null;
+            /** Motivo Suspension */
+            motivo_suspension: string | null;
+        };
+        /** ComunicadoResumen */
+        ComunicadoResumen: {
+            /**
+             * Id
+             * Format: uuid
+             */
+            id: string;
+            /** Torre */
+            torre: string | null;
+            /** Departamento Codigo */
+            departamento_codigo: string;
+            /** Remitente Nombre */
+            remitente_nombre: string;
+            /** Asunto */
+            asunto: string;
+            /** Estado */
+            estado: string;
+            /** Vencido */
+            vencido: boolean;
+            /** Publicado En */
+            publicado_en: string | null;
+            /** Vence En */
+            vence_en: string | null;
+            /**
+             * Creado En
+             * Format: date-time
+             */
+            creado_en: string;
+            /** Propio */
+            propio: boolean;
+            /** Leido */
+            leido: boolean | null;
+        };
+        /** ComunicadoResumenSalida */
+        ComunicadoResumenSalida: {
+            /** Nuevos */
+            nuevos?: number | null;
+            /** Pendientes */
+            pendientes?: number | null;
+        };
         /** ConceptoActualizar */
         ConceptoActualizar: {
             /** Codigo */
@@ -3363,6 +3765,14 @@ export interface components {
             /** Adjuntos */
             adjuntos: components["schemas"]["SolicitudAdjuntoSalida"][];
         };
+        /**
+         * SolicitudParametrosSalida
+         * @description Lo único de la configuración que ve una cuenta de departamento (TD-030).
+         */
+        SolicitudParametrosSalida: {
+            /** Max Adjuntos Mensaje */
+            max_adjuntos_mensaje: number;
+        };
         /** SolicitudResumen */
         SolicitudResumen: {
             /**
@@ -3399,6 +3809,46 @@ export interface components {
             abiertas: number;
             /** Pendientes Lectura */
             pendientes_lectura: number;
+        };
+        /** SuspensionEntrada */
+        SuspensionEntrada: {
+            /**
+             * Departamento Id
+             * Format: uuid
+             */
+            departamento_id: string;
+            /** Motivo */
+            motivo: string;
+            /** Hasta */
+            hasta?: string | null;
+        };
+        /** SuspensionSalida */
+        SuspensionSalida: {
+            /**
+             * Id
+             * Format: uuid
+             */
+            id: string;
+            /**
+             * Departamento Id
+             * Format: uuid
+             */
+            departamento_id: string;
+            /** Departamento Codigo */
+            departamento_codigo: string;
+            /** Motivo */
+            motivo: string;
+            /** Hasta */
+            hasta: string | null;
+            /**
+             * Creada En
+             * Format: date-time
+             */
+            creada_en: string;
+            /** Levantada En */
+            levantada_en: string | null;
+            /** Activa */
+            activa: boolean;
         };
         /** TipoActualizar */
         TipoActualizar: {
@@ -7728,6 +8178,26 @@ export interface operations {
             };
         };
     };
+    parametros_api_v1_solicitudes_parametros_get: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            /** @description Successful Response */
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["SolicitudParametrosSalida"];
+                };
+            };
+        };
+    };
     descargar_adjunto_api_v1_solicitudes_adjuntos__adjunto_id__contenido_get: {
         parameters: {
             query?: never;
@@ -7970,6 +8440,455 @@ export interface operations {
                 };
                 content: {
                     "application/json": components["schemas"]["SolicitudDetalle"];
+                };
+            };
+            /** @description Validation Error */
+            422: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["HTTPValidationError"];
+                };
+            };
+        };
+    };
+    resumen_api_v1_comunicados_resumen_get: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            /** @description Successful Response */
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["ComunicadoResumenSalida"];
+                };
+            };
+        };
+    };
+    parametros_api_v1_comunicados_parametros_get: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            /** @description Successful Response */
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["ComunicadoParametrosSalida"];
+                };
+            };
+        };
+    };
+    descargar_foto_api_v1_comunicados_fotos__foto_id__contenido_get: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path: {
+                foto_id: string;
+            };
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            /** @description Successful Response */
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": unknown;
+                };
+            };
+            /** @description Validation Error */
+            422: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["HTTPValidationError"];
+                };
+            };
+        };
+    };
+    ver_configuracion_api_v1_comunicados_configuracion_get: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            /** @description Successful Response */
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["ComunicadoConfiguracionSalida"];
+                };
+            };
+        };
+    };
+    cambiar_configuracion_api_v1_comunicados_configuracion_put: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        requestBody: {
+            content: {
+                "application/json": components["schemas"]["ComunicadoConfiguracionEntrada"];
+            };
+        };
+        responses: {
+            /** @description Successful Response */
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["ComunicadoConfiguracionSalida"];
+                };
+            };
+            /** @description Validation Error */
+            422: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["HTTPValidationError"];
+                };
+            };
+        };
+    };
+    listar_suspensiones_api_v1_comunicados_suspensiones_get: {
+        parameters: {
+            query?: {
+                departamento_id?: string | null;
+                activas?: boolean | null;
+            };
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            /** @description Successful Response */
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["SuspensionSalida"][];
+                };
+            };
+            /** @description Validation Error */
+            422: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["HTTPValidationError"];
+                };
+            };
+        };
+    };
+    suspender_api_v1_comunicados_suspensiones_post: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        requestBody: {
+            content: {
+                "application/json": components["schemas"]["SuspensionEntrada"];
+            };
+        };
+        responses: {
+            /** @description Successful Response */
+            201: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["SuspensionSalida"];
+                };
+            };
+            /** @description Validation Error */
+            422: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["HTTPValidationError"];
+                };
+            };
+        };
+    };
+    levantar_api_v1_comunicados_suspensiones__suspension_id__levantar_post: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path: {
+                suspension_id: string;
+            };
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            /** @description Successful Response */
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["SuspensionSalida"];
+                };
+            };
+            /** @description Validation Error */
+            422: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["HTTPValidationError"];
+                };
+            };
+        };
+    };
+    listar_api_v1_comunicados_get: {
+        parameters: {
+            query?: {
+                estado?: string | null;
+                torre_id?: string | null;
+                departamento_id?: string | null;
+            };
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            /** @description Successful Response */
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["ComunicadoResumen"][];
+                };
+            };
+            /** @description Validation Error */
+            422: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["HTTPValidationError"];
+                };
+            };
+        };
+    };
+    publicar_api_v1_comunicados_post: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        requestBody: {
+            content: {
+                "multipart/form-data": components["schemas"]["Body_publicar_api_v1_comunicados_post"];
+            };
+        };
+        responses: {
+            /** @description Successful Response */
+            201: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["ComunicadoDetalle"];
+                };
+            };
+            /** @description Validation Error */
+            422: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["HTTPValidationError"];
+                };
+            };
+        };
+    };
+    obtener_api_v1_comunicados__comunicado_id__get: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path: {
+                comunicado_id: string;
+            };
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            /** @description Successful Response */
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["ComunicadoDetalle"];
+                };
+            };
+            /** @description Validation Error */
+            422: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["HTTPValidationError"];
+                };
+            };
+        };
+    };
+    marcar_leido_api_v1_comunicados__comunicado_id__leido_post: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path: {
+                comunicado_id: string;
+            };
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            /** @description Successful Response */
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["ComunicadoDetalle"];
+                };
+            };
+            /** @description Validation Error */
+            422: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["HTTPValidationError"];
+                };
+            };
+        };
+    };
+    aprobar_api_v1_comunicados__comunicado_id__aprobar_post: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path: {
+                comunicado_id: string;
+            };
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            /** @description Successful Response */
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["ComunicadoDetalle"];
+                };
+            };
+            /** @description Validation Error */
+            422: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["HTTPValidationError"];
+                };
+            };
+        };
+    };
+    rechazar_api_v1_comunicados__comunicado_id__rechazar_post: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path: {
+                comunicado_id: string;
+            };
+            cookie?: never;
+        };
+        requestBody: {
+            content: {
+                "application/json": components["schemas"]["ComunicadoMotivoEntrada"];
+            };
+        };
+        responses: {
+            /** @description Successful Response */
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["ComunicadoDetalle"];
+                };
+            };
+            /** @description Validation Error */
+            422: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["HTTPValidationError"];
+                };
+            };
+        };
+    };
+    retirar_api_v1_comunicados__comunicado_id__retirar_post: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path: {
+                comunicado_id: string;
+            };
+            cookie?: never;
+        };
+        requestBody?: {
+            content: {
+                "application/json": components["schemas"]["ComunicadoMotivoEntrada"] | null;
+            };
+        };
+        responses: {
+            /** @description Successful Response */
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["ComunicadoDetalle"];
                 };
             };
             /** @description Validation Error */

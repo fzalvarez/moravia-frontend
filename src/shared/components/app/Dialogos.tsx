@@ -158,10 +158,24 @@ export function CodigoActivacion({ codigo, expira, usuario, className }: { codig
 }
 
 /** Confirmación con motivo obligatorio (anulaciones). */
-export function ConMotivo({ titulo, descripcion, onCerrar, onConfirmar }: { titulo: string; descripcion: string; onCerrar: () => void; onConfirmar: (motivo: string) => Promise<void> }) {
+export function ConMotivo({
+  titulo,
+  descripcion,
+  onCerrar,
+  onConfirmar,
+  confirmar = "Anular",
+  peligro = true,
+}: {
+  titulo: string;
+  descripcion: string;
+  onCerrar: () => void;
+  onConfirmar: (motivo: string) => Promise<void>;
+  confirmar?: string;
+  peligro?: boolean;
+}) {
   const [motivo, setMotivo] = useState("");
   return (
-    <Confirmar abierto onCerrar={onCerrar} titulo={titulo} descripcion={descripcion} confirmar="Anular" peligro deshabilitado={!motivo.trim()} onConfirmar={() => onConfirmar(motivo.trim())}>
+    <Confirmar abierto onCerrar={onCerrar} titulo={titulo} descripcion={descripcion} confirmar={confirmar} peligro={peligro} deshabilitado={!motivo.trim()} onConfirmar={() => onConfirmar(motivo.trim())}>
       <Campo id="motivo" label="Motivo">
         <Textarea id="motivo" value={motivo} onChange={(e) => setMotivo(e.target.value)} autoFocus />
       </Campo>

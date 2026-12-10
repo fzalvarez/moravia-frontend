@@ -8,6 +8,7 @@ import {
   KeyRoundIcon,
   LayersIcon,
   MegaphoneIcon,
+  MessageSquareTextIcon,
   ReceiptIcon,
   ShieldCheckIcon,
   TruckIcon,
@@ -33,6 +34,7 @@ export const SECCIONES: { label: string; items: Seccion[] }[] = [
       { label: "Personas", icon: UsersIcon, to: "/personas", descripcion: "Propietarios, residentes y sus vínculos", visible: (p) => p.puede("personas.ver") },
       { label: "Avisos", icon: MegaphoneIcon, to: "/avisos", descripcion: "Comunicados a los departamentos", visible: (p) => p.esAdministrador },
       { label: "Solicitudes", icon: InboxIcon, to: "/solicitudes", descripcion: "Reclamos y consultas de los departamentos", visible: (p) => p.puede("solicitudes.gestionar") },
+      { label: "Comunicados", icon: MessageSquareTextIcon, to: "/comunicados", descripcion: "Publicaciones entre vecinos de cada torre", visible: (p) => p.puede("comunicados.moderar") },
     ],
   },
   {
