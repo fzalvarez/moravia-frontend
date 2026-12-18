@@ -11,7 +11,9 @@ export default function InicioPage() {
   return (
     <div className="space-y-8">
       <div>
-        <h1 className="text-2xl font-extrabold tracking-tight text-gray-900">Hola, {usuario?.nombre_usuario}</h1>
+        <h1 className="text-2xl font-semibold tracking-tight text-gray-900">
+          Hola, <span className="font-editorial text-[28px] font-normal italic text-brand-400">{usuario?.nombre_usuario}</span>
+        </h1>
         <p className="text-sm text-gray-500">Elija una sección para empezar.</p>
       </div>
       {grupos.length === 0 && (

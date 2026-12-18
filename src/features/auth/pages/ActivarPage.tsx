@@ -55,7 +55,7 @@ export default function ActivarPage() {
       <Marca />
       <div className="w-full max-w-110 bg-white rounded-2xl border border-gray-200/80 p-8 md:p-10 shadow-theme-lg">
         <div className="mb-8">
-          <h1 className="text-2xl font-extrabold tracking-tight text-gray-900 mb-2">Activar cuenta</h1>
+          <h1 className="text-2xl font-semibold tracking-tight text-gray-900 mb-2">Activar cuenta</h1>
           <p className="text-sm text-gray-500">Use el código que le entregó el administrador para fijar su contraseña.</p>
         </div>
         <form onSubmit={handleSubmit(onSubmit)} className="space-y-4" noValidate>

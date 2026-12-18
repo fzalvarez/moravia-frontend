@@ -34,7 +34,7 @@ export function AppSidebar({ isMobileOpen, onNavigate }: AppSidebarProps) {
     cn(
       "flex items-center gap-3 px-3 py-2.5 rounded-xl text-[13px] font-medium transition-colors",
       isActive
-        ? "bg-brand-500 text-white font-semibold shadow-md shadow-brand-500/25"
+        ? "bg-black text-white font-semibold"
         : "text-gray-600 hover:text-gray-900 hover:bg-surface-container"
     );
 
@@ -47,11 +47,13 @@ export function AppSidebar({ isMobileOpen, onNavigate }: AppSidebarProps) {
       )}
     >
       <div className="p-5 pb-4 border-b border-gray-100 flex items-center gap-2.5">
-        <div className="w-9 h-9 rounded-xl bg-linear-to-tr from-brand-700 to-brand-500 flex items-center justify-center text-white shadow-md shadow-brand-500/25">
+        <div className="w-9 h-9 rounded-lg bg-brand-500 flex items-center justify-center text-white">
           <Building2Icon className="size-5" />
         </div>
         <div className="flex-1">
-          <span className="block font-bold text-lg leading-tight tracking-tight text-gray-900">Moravia</span>
+          <span className="block font-semibold text-lg leading-tight tracking-tight text-gray-900">
+            moravia<sup className="ml-0.5 text-[10px] font-semibold text-brand-500">IA</sup>
+          </span>
           <span className="text-[10px] uppercase tracking-wider font-semibold text-brand-500">Administración</span>
         </div>
         <span className="px-2 py-0.5 rounded-full text-[10px] font-bold bg-brand-50 text-brand-600 border border-brand-100">

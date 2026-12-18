@@ -1,7 +1,8 @@
 @import "tailwindcss";
 @import "tw-animate-css";
 
-@import "@fontsource-variable/plus-jakarta-sans";
+@import "@fontsource-variable/inter-tight";
+@import "@fontsource/instrument-serif/latin-400-italic.css";
 
 @custom-variant dark (&:is(.dark *));
 
@@ -25,7 +26,7 @@
   --border: oklch(0.922 0 0);
   --input: oklch(0.922 0 0);
   --ring: var(--color-brand-500);
-  --primary: #4f46e5;
+  --primary: #302d85;
   --primary-foreground: #ffffff;
   --sidebar: oklch(0.985 0 0);
   --sidebar-foreground: oklch(0.145 0 0);
@@ -99,7 +100,9 @@
   --color-sidebar-ring: var(--sidebar-ring);
 
   --font-*: initial;
-  --font-sans: "Plus Jakarta Sans Variable", ui-sans-serif, system-ui, sans-serif;
+  /* Identidad de Moravia (moravia-web): Inter Tight; la serif solo en momentos de marca. */
+  --font-sans: "Inter Tight Variable", ui-sans-serif, system-ui, sans-serif;
+  --font-editorial: "Instrument Serif", ui-serif, Georgia, serif;
   --font-outfit: var(--font-sans);
 
   --breakpoint-*: initial;
@@ -115,38 +118,39 @@
   --color-current: currentColor;
   --color-transparent: transparent;
   --color-white: #ffffff;
-  --color-black: #101828;
+  --color-black: #16151d;
 
-  /* Superficies de las referencias */
-  --color-surface: #f8f9fe;
-  --color-surface-container: #f1f3fd;
-  --color-surface-high: #e6eaf8;
+  /* Paleta de Moravia (moravia-web): principal #302d85 (brand-500), acento #7965d6 (brand-400),
+     negro #16151d y fondo #f4f2fa. Grises con el tono de la paleta. */
+  --color-surface: #f4f2fa;
+  --color-surface-container: #ece9f5;
+  --color-surface-high: #e4e0f0;
 
-  --color-brand-25: #f5f5ff;
-  --color-brand-50: #eef0ff;
-  --color-brand-100: #e2dfff;
-  --color-brand-200: #c9c5ff;
-  --color-brand-300: #a9a3ff;
-  --color-brand-400: #8079f2;
-  --color-brand-500: #4f46e5;
-  --color-brand-600: #3525cd;
-  --color-brand-700: #2c1eb0;
-  --color-brand-800: #241891;
-  --color-brand-900: #1c1473;
-  --color-brand-950: #0f0069;
+  --color-brand-25: #f8f7fd;
+  --color-brand-50: #efecfb;
+  --color-brand-100: #e2ddf8;
+  --color-brand-200: #c8bff1;
+  --color-brand-300: #a395e6;
+  --color-brand-400: #7965d6;
+  --color-brand-500: #302d85;
+  --color-brand-600: #29267a;
+  --color-brand-700: #221f66;
+  --color-brand-800: #1b1952;
+  --color-brand-900: #151340;
+  --color-brand-950: #0d0c29;
 
-  --color-gray-25: #fbfcfe;
-  --color-gray-50: #f8fafc;
-  --color-gray-100: #f1f5f9;
-  --color-gray-200: #e2e8f0;
-  --color-gray-300: #cbd5e1;
-  --color-gray-400: #94a3b8;
-  --color-gray-500: #64748b;
-  --color-gray-600: #475569;
-  --color-gray-700: #334155;
-  --color-gray-800: #1e293b;
-  --color-gray-900: #0f172a;
-  --color-gray-950: #020617;
+  --color-gray-25: #fbfbfd;
+  --color-gray-50: #f7f6fb;
+  --color-gray-100: #efedf6;
+  --color-gray-200: #e3e0ee;
+  --color-gray-300: #cfcbdf;
+  --color-gray-400: #9a97ad;
+  --color-gray-500: #787590;
+  --color-gray-600: #4a4858;
+  --color-gray-700: #36343f;
+  --color-gray-800: #25232e;
+  --color-gray-900: #16151d;
+  --color-gray-950: #0d0c12;
   --color-gray-dark: #1a2231;
 
   --color-success-25: #f3fdf9;
@@ -202,19 +206,19 @@
   --color-orange-950: #511c10;
 
   --shadow-theme-md:
-    0px 4px 8px -2px rgba(16, 24, 40, 0.1),
-    0px 2px 4px -2px rgba(16, 24, 40, 0.06);
+    0px 4px 8px -2px rgba(22, 21, 29, 0.1),
+    0px 2px 4px -2px rgba(22, 21, 29, 0.06);
   --shadow-theme-lg:
-    0px 12px 16px -4px rgba(16, 24, 40, 0.08),
-    0px 4px 6px -2px rgba(16, 24, 40, 0.03);
+    0px 12px 16px -4px rgba(22, 21, 29, 0.08),
+    0px 4px 6px -2px rgba(22, 21, 29, 0.03);
   --shadow-theme-sm:
-    0px 1px 3px 0px rgba(16, 24, 40, 0.1),
-    0px 1px 2px 0px rgba(16, 24, 40, 0.06);
-  --shadow-theme-xs: 0px 1px 2px 0px rgba(16, 24, 40, 0.05);
+    0px 1px 3px 0px rgba(22, 21, 29, 0.1),
+    0px 1px 2px 0px rgba(22, 21, 29, 0.06);
+  --shadow-theme-xs: 0px 1px 2px 0px rgba(22, 21, 29, 0.05);
   --shadow-theme-xl:
-    0px 20px 24px -4px rgba(16, 24, 40, 0.08),
-    0px 8px 8px -4px rgba(16, 24, 40, 0.03);
-  --shadow-focus-ring: 0px 0px 0px 4px rgba(70, 95, 255, 0.12);
+    0px 20px 24px -4px rgba(22, 21, 29, 0.08),
+    0px 8px 8px -4px rgba(22, 21, 29, 0.03);
+  --shadow-focus-ring: 0px 0px 0px 4px rgba(48, 45, 133, 0.14);
 
   --z-index-1: 1;
   --z-index-9: 9;

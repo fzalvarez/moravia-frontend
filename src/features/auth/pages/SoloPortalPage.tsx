@@ -8,7 +8,7 @@ export default function SoloPortalPage() {
     <div className="min-h-screen flex flex-col items-center justify-center p-4 bg-surface">
       <Marca />
       <div className="w-full max-w-110 bg-white rounded-2xl border border-gray-200/80 p-8 shadow-theme-lg text-center">
-        <h1 className="text-xl font-extrabold text-gray-900 mb-2">Esta es la administración</h1>
+        <h1 className="text-xl font-semibold text-gray-900 mb-2">Esta es la administración</h1>
         <p className="text-sm text-gray-500 mb-6">
           Las cuentas de departamento consultan su estado de cuenta, cuotas y avisos en el portal de departamentos.
         </p>
