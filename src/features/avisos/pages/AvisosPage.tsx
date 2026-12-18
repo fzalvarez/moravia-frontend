@@ -1,7 +1,7 @@
 import { useState } from "react";
 import { useQuery, useQueryClient } from "@tanstack/react-query";
 import { toast } from "sonner";
-import { PlusIcon } from "lucide-react";
+import { FileTextIcon, PlusIcon } from "lucide-react";
 import { Button } from "@/components/ui/button";
 import { Checkbox } from "@/components/ui/checkbox";
 import { Input } from "@/components/ui/input";
@@ -13,9 +13,29 @@ import { TableStateBlock } from "@/shared/components/TableState";
 import { useIdempotencia } from "@/shared/hooks/useIdempotencia";
 import { formatFechaHora } from "@/shared/lib/formato";
 import { listarTodosDepartamentos } from "@/features/departamentos/services/departamentos.service";
-import { clavesAvisos, crearAviso, listarAvisos, retirarAviso, type Aviso } from "../services/avisos.service";
+import {
+  guardarAdjuntoMaqueta,
+  MAX_IMAGEN_MB,
+  obtenerAdjuntoMaqueta,
+  periodoUltimoReciboMaqueta,
+  TIPOS_IMAGEN,
+  type AdjuntoAviso,
+} from "../maqueta/adjuntos.maqueta";
+import { clavesAvisos,crearAviso, listarAvisos, retirarAviso, type Aviso } from "../services/avisos.service";
 
 const DEPTOS_ACTIVOS = ["departamentos", "todos", true] as const;
+
+type ModoAdjunto = "ninguno" | "imagen" | "recibo";
+
+function AdjuntoVista({ adjunto }: { adjunto?: AdjuntoAviso }) {
+  if (!adjunto) return null;
+  if (adjunto.tipo === "imagen") return <img src={adjunto.url} alt={adjunto.nombre} className="max-h-64 rounded-lg border border-gray-200" />;
+  return (
+    <div className="inline-flex items-center gap-2 rounded-lg border border-gray-200 px-3 py-2 text-sm text-gray-700">
+      <FileTextIcon className="size-4 text-gray-500" /> Recibo de mantenimiento · {adjunto.periodo}
+    </div>
+  );
+}
 
 export default function AvisosPage() {
   const [nuevo, setNuevo] = useState(false);
@@ -68,6 +88,7 @@ export default function AvisosPage() {
                   </div>
                 </div>
                 <p className="text-sm text-gray-700 whitespace-pre-line">{a.cuerpo}</p>
+                <AdjuntoVista adjunto={obtenerAdjuntoMaqueta(a.id)} />
               </div>
             </Tarjeta>
           ))}
@@ -99,6 +120,19 @@ function NuevoAviso({ onCerrar }: { onCerrar: () => void }) {
   const [cuerpo, setCuerpo] = useState("");
   const [todos, setTodos] = useState(true);
   const [ids, setIds] = useState<string[]>([]);
+  const [modo, setModo] = useState<ModoAdjunto>("ninguno");
+  const [imagen, setImagen] = useState<{ nombre: string; url: string } | null>(null);
+  const [errorImagen, setErrorImagen] = useState<string | null>(null);
+  const periodo = periodoUltimoReciboMaqueta();
+
+  const elegirImagen = (f: File | undefined) => {
+    setErrorImagen(null);
+    if (!f) return;
+    if (!TIPOS_IMAGEN.includes(f.type)) return setErrorImagen("Usa una imagen PNG, JPG o WEBP.");
+    if (f.size > MAX_IMAGEN_MB * 1024 * 1024) return setErrorImagen(`La imagen no puede superar ${MAX_IMAGEN_MB} MB.`);
+    if (imagen) URL.revokeObjectURL(imagen.url);
+    setImagen({ nombre: f.name, url: URL.createObjectURL(f) });
+  };
 
   return (
     <Confirmar
@@ -107,9 +141,12 @@ function NuevoAviso({ onCerrar }: { onCerrar: () => void }) {
       titulo="Nuevo aviso"
       descripcion="Lo verán las cuentas de departamento en el portal."
       confirmar="Publicar aviso"
-      deshabilitado={!titulo.trim() || !cuerpo.trim() || (!todos && ids.length === 0)}
+      deshabilitado={!titulo.trim() || !cuerpo.trim() || (!todos && ids.length === 0) || (modo === "imagen" && !imagen)}
       onConfirmar={async () => {
-        await crearAviso({ titulo: titulo.trim(), cuerpo: cuerpo.trim(), departamento_ids: todos ? null : ids, clave_idempotencia: clave });
+        const creado = await crearAviso({ titulo: titulo.trim(), cuerpo: cuerpo.trim(), departamento_ids: todos ? null : ids, clave_idempotencia: clave });
+        // MAQUETA: el adjunto no se envía al backend; solo se recuerda en memoria.
+        if (modo === "imagen" && imagen) guardarAdjuntoMaqueta(creado.id, { tipo: "imagen", ...imagen });
+        if (modo === "recibo") guardarAdjuntoMaqueta(creado.id, { tipo: "recibo", periodo });
         qc.invalidateQueries({ queryKey: clavesAvisos.lista });
         toast.success("Aviso publicado.");
       }}
@@ -120,6 +157,39 @@ function NuevoAviso({ onCerrar }: { onCerrar: () => void }) {
       <Campo id="cuerpo" label="Mensaje" ayuda={`${cuerpo.length}/2000`}>
         <Textarea id="cuerpo" maxLength={2000} rows={6} value={cuerpo} onChange={(e) => setCuerpo(e.target.value)} />
       </Campo>
+      <fieldset className="space-y-2">
+        <legend className="text-sm font-medium text-gray-700">Adjunto (opcional)</legend>
+        <div className="flex flex-wrap gap-2">
+          {(
+            [
+              ["ninguno", "Sin adjunto"],
+              ["imagen", "Imagen"],
+              ["recibo", "Último recibo de mantenimiento"],
+            ] as const
+          ).map(([valor, texto]) => (
+            <Button key={valor} type="button" size="sm" variant={modo === valor ? "default" : "outline"} onClick={() => setModo(valor)}>
+              {texto}
+            </Button>
+          ))}
+        </div>
+        {modo === "imagen" && (
+          <div className="space-y-2">
+            <Input type="file" accept={TIPOS_IMAGEN.join(",")} onChange={(e) => elegirImagen(e.target.files?.[0])} />
+            {errorImagen && <p className="text-[13px] text-error-700">{errorImagen}</p>}
+            {imagen && <img src={imagen.url} alt={imagen.nombre} className="max-h-48 rounded-lg border border-gray-200" />}
+          </div>
+        )}
+        {modo === "recibo" && (
+          <div className="flex items-center gap-3 rounded-lg border border-gray-200 p-3 text-sm text-gray-700">
+            <FileTextIcon className="size-5 text-gray-500" />
+            <div>
+              <p className="font-medium">Recibo de mantenimiento · {periodo}</p>
+              <p className="text-[12px] text-gray-500">Cada departamento verá su propio recibo (maqueta).</p>
+            </div>
+          </div>
+        )}
+        {modo !== "ninguno" && <p className="text-[12px] text-gray-500">Maqueta: el adjunto aún no se envía al servidor.</p>}
+      </fieldset>
       <label className="flex items-center gap-2 text-sm text-gray-700">
         <Checkbox checked={todos} onCheckedChange={(v) => setTodos(!!v)} /> Para todos los departamentos
       </label>
