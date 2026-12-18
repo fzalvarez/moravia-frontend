@@ -3,6 +3,7 @@ import {
   Building2Icon,
   CalendarDaysIcon,
   CalendarRangeIcon,
+  DoorOpenIcon,
   FileTextIcon,
   GavelIcon,
   InboxIcon,
@@ -14,6 +15,7 @@ import {
   ShieldCheckIcon,
   TreePineIcon,
   TruckIcon,
+  UserCheckIcon,
   UsersIcon,
 } from "lucide-react";
 import type { Puede } from "./hooks/usePermisos";
@@ -39,6 +41,8 @@ export const SECCIONES: { label: string; items: Seccion[] }[] = [
       { label: "Comunicados", icon: MessageSquareTextIcon, to: "/comunicados", descripcion: "Publicaciones entre vecinos de cada torre", visible: (p) => p.puede("comunicados.moderar") },
       { label: "Áreas comunes", icon: TreePineIcon, to: "/areas-comunes", descripcion: "Espacios, horarios, fotografías y bloqueos", visible: (p) => p.puede("reservas.gestionar") },
       { label: "Reservas", icon: CalendarDaysIcon, to: "/reservas", descripcion: "Reservas de áreas comunes y aprobaciones", visible: (p) => p.puede("reservas.gestionar") },
+      { label: "Portería", icon: DoorOpenIcon, to: "/porteria", descripcion: "Validar códigos de pase y registrar ingresos", visible: (p) => p.puede("visitas.controlar") },
+      { label: "Visitas", icon: UserCheckIcon, to: "/visitas", descripcion: "Registro de visitas anunciadas por los departamentos", visible: (p) => p.puede("visitas.controlar") },
     ],
   },
   {
