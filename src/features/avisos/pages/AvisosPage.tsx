@@ -124,6 +124,7 @@ function NuevoAviso({ onCerrar }: { onCerrar: () => void }) {
   const [imagen, setImagen] = useState<{ nombre: string; url: string } | null>(null);
   const [errorImagen, setErrorImagen] = useState<string | null>(null);
   const periodo = periodoUltimoReciboMaqueta();
+  const conAdjunto = modo === "recibo" || (modo === "imagen" && !!imagen);
 
   const elegirImagen = (f: File | undefined) => {
     setErrorImagen(null);
@@ -141,9 +142,11 @@ function NuevoAviso({ onCerrar }: { onCerrar: () => void }) {
       titulo="Nuevo aviso"
       descripcion="Lo verán las cuentas de departamento en el portal."
       confirmar="Publicar aviso"
-      deshabilitado={!titulo.trim() || !cuerpo.trim() || (!todos && ids.length === 0) || (modo === "imagen" && !imagen)}
+      deshabilitado={!titulo.trim() || (!cuerpo.trim() && !conAdjunto) || (!todos && ids.length === 0)}
       onConfirmar={async () => {
-        const creado = await crearAviso({ titulo: titulo.trim(), cuerpo: cuerpo.trim(), departamento_ids: todos ? null : ids, clave_idempotencia: clave });
+        // MAQUETA: con adjunto el mensaje es opcional; el backend lo exige, así que se envía un texto por defecto.
+        const texto = cuerpo.trim() || (modo === "recibo" ? "Adjuntamos su recibo de mantenimiento." : "Ver imagen adjunta.");
+        const creado = await crearAviso({ titulo: titulo.trim(), cuerpo: texto, departamento_ids: todos ? null : ids, clave_idempotencia: clave });
         // MAQUETA: el adjunto no se envía al backend; solo se recuerda en memoria.
         if (modo === "imagen" && imagen) guardarAdjuntoMaqueta(creado.id, { tipo: "imagen", ...imagen });
         if (modo === "recibo") guardarAdjuntoMaqueta(creado.id, { tipo: "recibo", periodo });
@@ -154,7 +157,7 @@ function NuevoAviso({ onCerrar }: { onCerrar: () => void }) {
       <Campo id="titulo" label="Título" ayuda={`${titulo.length}/150`}>
         <Input id="titulo" maxLength={150} value={titulo} onChange={(e) => setTitulo(e.target.value)} autoFocus />
       </Campo>
-      <Campo id="cuerpo" label="Mensaje" ayuda={`${cuerpo.length}/2000`}>
+      <Campo id="cuerpo" label={conAdjunto ? "Mensaje (opcional con adjunto)" : "Mensaje"} ayuda={`${cuerpo.length}/2000`}>
         <Textarea id="cuerpo" maxLength={2000} rows={6} value={cuerpo} onChange={(e) => setCuerpo(e.target.value)} />
       </Campo>
       <fieldset className="space-y-2">
