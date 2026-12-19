@@ -51,6 +51,7 @@ export const router = createBrowserRouter([
           { path: "reservas/nueva", lazy: pagina(() => import("@/features/reservas/pages/NuevaReservaPage")), handle: { titulo: "Registrar reserva" } },
           { path: "reservas/:id", lazy: pagina(() => import("@/features/reservas/pages/ReservaPage")), handle: { titulo: "Reserva" } },
           { path: "visitas", lazy: pagina(() => import("@/features/visitas/pages/VisitasPage")), handle: { titulo: "Visitas" } },
+          { path: "paqueteria", lazy: pagina(() => import("@/features/paqueteria/pages/PaqueteriaPage")), handle: { titulo: "Paquetería" } },
           { path: "porteria", lazy: pagina(() => import("@/features/visitas/pages/PorteriaPage")), handle: { titulo: "Portería" } },
           { path: "cuentas", lazy: pagina(() => import("@/features/cuentas/pages/CuentasPage")), handle: { titulo: "Cuentas de acceso" } },
           { path: "cuentas/:id", lazy: pagina(() => import("@/features/cuentas/pages/CuentaDetallePage")), handle: { titulo: "Cuenta" } },
