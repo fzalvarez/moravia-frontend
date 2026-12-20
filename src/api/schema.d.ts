@@ -2435,6 +2435,144 @@ export interface paths {
         patch?: never;
         trace?: never;
     };
+    "/api/v1/medidores": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        /** Listar Medidores */
+        get: operations["listar_medidores_api_v1_medidores_get"];
+        put?: never;
+        /** Crear Medidor */
+        post: operations["crear_medidor_api_v1_medidores_post"];
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/api/v1/medidores/{medidor_id}": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        get?: never;
+        put?: never;
+        post?: never;
+        delete?: never;
+        options?: never;
+        head?: never;
+        /** Actualizar Medidor */
+        patch: operations["actualizar_medidor_api_v1_medidores__medidor_id__patch"];
+        trace?: never;
+    };
+    "/api/v1/medidores/{medidor_id}/desactivar": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        get?: never;
+        put?: never;
+        /** Desactivar Medidor */
+        post: operations["desactivar_medidor_api_v1_medidores__medidor_id__desactivar_post"];
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/api/v1/lecturas-medidor": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        /** Listar Lecturas */
+        get: operations["listar_lecturas_api_v1_lecturas_medidor_get"];
+        put?: never;
+        /** Registrar Lectura */
+        post: operations["registrar_lectura_api_v1_lecturas_medidor_post"];
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/api/v1/lecturas-medidor/mias": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        /** Mis Lecturas */
+        get: operations["mis_lecturas_api_v1_lecturas_medidor_mias_get"];
+        put?: never;
+        post?: never;
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/api/v1/lecturas-medidor/{lectura_id}/confirmar": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        get?: never;
+        put?: never;
+        /** Confirmar */
+        post: operations["confirmar_api_v1_lecturas_medidor__lectura_id__confirmar_post"];
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/api/v1/lecturas-medidor/{lectura_id}/descartar": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        get?: never;
+        put?: never;
+        /** Descartar */
+        post: operations["descartar_api_v1_lecturas_medidor__lectura_id__descartar_post"];
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/api/v1/lecturas-medidor/{lectura_id}/foto": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        /** Foto */
+        get: operations["foto_api_v1_lecturas_medidor__lectura_id__foto_get"];
+        put?: never;
+        post?: never;
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
 }
 export type webhooks = Record<string, never>;
 export interface components {
@@ -2775,6 +2913,27 @@ export interface components {
              */
             fotos: string[];
         };
+        /** Body_registrar_lectura_api_v1_lecturas_medidor_post */
+        Body_registrar_lectura_api_v1_lecturas_medidor_post: {
+            /**
+             * Medidor Id
+             * Format: uuid
+             */
+            medidor_id: string;
+            /**
+             * Periodo Id
+             * Format: uuid
+             */
+            periodo_id: string;
+            /** Origen */
+            origen: string;
+            /** Clave Idempotencia */
+            clave_idempotencia: string;
+            /** Valor */
+            valor?: string | null;
+            /** Foto */
+            foto: string;
+        };
         /** Body_responder_api_v1_solicitudes__solicitud_id__mensajes_post */
         Body_responder_api_v1_solicitudes__solicitud_id__mensajes_post: {
             /** Cuerpo */
@@ -3092,6 +3251,11 @@ export interface components {
             importes_por_tipo: components["schemas"]["ImporteTipo-Output"][];
             /** Departamentos */
             departamentos: components["schemas"]["ParametroDepartamentoEntrada-Output"][];
+        };
+        /** ConfirmacionEntrada */
+        ConfirmacionEntrada: {
+            /** Valor */
+            valor: number | string;
         };
         /** ConsultaDniEntrada */
         ConsultaDniEntrada: {
@@ -3469,6 +3633,63 @@ export interface components {
             /** Lectura Actual */
             lectura_actual: number | string;
         };
+        /** LecturaMedidorSalida */
+        LecturaMedidorSalida: {
+            /**
+             * Id
+             * Format: uuid
+             */
+            id: string;
+            /**
+             * Medidor Id
+             * Format: uuid
+             */
+            medidor_id: string;
+            /**
+             * Departamento Id
+             * Format: uuid
+             */
+            departamento_id: string;
+            /** Departamento Codigo */
+            departamento_codigo: string;
+            /**
+             * Concepto Id
+             * Format: uuid
+             */
+            concepto_id: string;
+            /** Concepto Nombre */
+            concepto_nombre: string;
+            /** Unidad Consumo */
+            unidad_consumo: string | null;
+            /**
+             * Periodo Id
+             * Format: uuid
+             */
+            periodo_id: string;
+            /** Anio */
+            anio: number;
+            /** Mes */
+            mes: number;
+            /** Origen */
+            origen: string;
+            /** Estado */
+            estado: string;
+            /** Valor */
+            valor: string | null;
+            /** Valor Ia */
+            valor_ia: string | null;
+            /** Lectura Anterior */
+            lectura_anterior: string | null;
+            /** Consumo */
+            consumo: string | null;
+            /**
+             * Registrada En
+             * Format: date-time
+             */
+            registrada_en: string;
+            /** Confirmada En */
+            confirmada_en: string | null;
+        };
         /** LecturaSalida */
         LecturaSalida: {
             /**
@@ -3644,6 +3865,65 @@ export interface components {
             roles: string[];
             /** Permisos */
             permisos: string[];
+        };
+        /** MedidorActualizacion */
+        MedidorActualizacion: {
+            /** Numero Serie */
+            numero_serie?: string | null;
+        };
+        /** MedidorEntrada */
+        MedidorEntrada: {
+            /**
+             * Departamento Id
+             * Format: uuid
+             */
+            departamento_id: string;
+            /**
+             * Concepto Id
+             * Format: uuid
+             */
+            concepto_id: string;
+            /** Lectura Inicial */
+            lectura_inicial: number | string;
+            /** Numero Serie */
+            numero_serie?: string | null;
+        };
+        /** MedidorSalida */
+        MedidorSalida: {
+            /**
+             * Id
+             * Format: uuid
+             */
+            id: string;
+            /**
+             * Departamento Id
+             * Format: uuid
+             */
+            departamento_id: string;
+            /** Departamento Codigo */
+            departamento_codigo: string;
+            /**
+             * Concepto Id
+             * Format: uuid
+             */
+            concepto_id: string;
+            /** Concepto Nombre */
+            concepto_nombre: string;
+            /** Unidad Consumo */
+            unidad_consumo: string | null;
+            /** Numero Serie */
+            numero_serie: string | null;
+            /** Lectura Inicial */
+            lectura_inicial: string;
+            /** Activo */
+            activo: boolean;
+            /**
+             * Creado En
+             * Format: date-time
+             */
+            creado_en: string;
+            /** Desactivado En */
+            desactivado_en: string | null;
         };
         /**
          * MetodoDistribucion
@@ -10875,6 +11155,320 @@ export interface operations {
                 };
                 content: {
                     "application/json": components["schemas"]["PaqueteSalida"];
+                };
+            };
+            /** @description Validation Error */
+            422: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["HTTPValidationError"];
+                };
+            };
+        };
+    };
+    listar_medidores_api_v1_medidores_get: {
+        parameters: {
+            query?: {
+                departamento_id?: string | null;
+                incluir_inactivos?: boolean;
+            };
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            /** @description Successful Response */
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["MedidorSalida"][];
+                };
+            };
+            /** @description Validation Error */
+            422: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["HTTPValidationError"];
+                };
+            };
+        };
+    };
+    crear_medidor_api_v1_medidores_post: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        requestBody: {
+            content: {
+                "application/json": components["schemas"]["MedidorEntrada"];
+            };
+        };
+        responses: {
+            /** @description Successful Response */
+            201: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["MedidorSalida"];
+                };
+            };
+            /** @description Validation Error */
+            422: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["HTTPValidationError"];
+                };
+            };
+        };
+    };
+    actualizar_medidor_api_v1_medidores__medidor_id__patch: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path: {
+                medidor_id: string;
+            };
+            cookie?: never;
+        };
+        requestBody: {
+            content: {
+                "application/json": components["schemas"]["MedidorActualizacion"];
+            };
+        };
+        responses: {
+            /** @description Successful Response */
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["MedidorSalida"];
+                };
+            };
+            /** @description Validation Error */
+            422: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["HTTPValidationError"];
+                };
+            };
+        };
+    };
+    desactivar_medidor_api_v1_medidores__medidor_id__desactivar_post: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path: {
+                medidor_id: string;
+            };
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            /** @description Successful Response */
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["MedidorSalida"];
+                };
+            };
+            /** @description Validation Error */
+            422: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["HTTPValidationError"];
+                };
+            };
+        };
+    };
+    listar_lecturas_api_v1_lecturas_medidor_get: {
+        parameters: {
+            query?: {
+                periodo_id?: string | null;
+                estado?: string | null;
+                departamento_id?: string | null;
+            };
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            /** @description Successful Response */
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["LecturaMedidorSalida"][];
+                };
+            };
+            /** @description Validation Error */
+            422: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["HTTPValidationError"];
+                };
+            };
+        };
+    };
+    registrar_lectura_api_v1_lecturas_medidor_post: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        requestBody: {
+            content: {
+                "multipart/form-data": components["schemas"]["Body_registrar_lectura_api_v1_lecturas_medidor_post"];
+            };
+        };
+        responses: {
+            /** @description Successful Response */
+            201: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["LecturaMedidorSalida"];
+                };
+            };
+            /** @description Validation Error */
+            422: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["HTTPValidationError"];
+                };
+            };
+        };
+    };
+    mis_lecturas_api_v1_lecturas_medidor_mias_get: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            /** @description Successful Response */
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["LecturaMedidorSalida"][];
+                };
+            };
+        };
+    };
+    confirmar_api_v1_lecturas_medidor__lectura_id__confirmar_post: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path: {
+                lectura_id: string;
+            };
+            cookie?: never;
+        };
+        requestBody: {
+            content: {
+                "application/json": components["schemas"]["ConfirmacionEntrada"];
+            };
+        };
+        responses: {
+            /** @description Successful Response */
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["LecturaMedidorSalida"];
+                };
+            };
+            /** @description Validation Error */
+            422: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["HTTPValidationError"];
+                };
+            };
+        };
+    };
+    descartar_api_v1_lecturas_medidor__lectura_id__descartar_post: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path: {
+                lectura_id: string;
+            };
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            /** @description Successful Response */
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["LecturaMedidorSalida"];
+                };
+            };
+            /** @description Validation Error */
+            422: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["HTTPValidationError"];
+                };
+            };
+        };
+    };
+    foto_api_v1_lecturas_medidor__lectura_id__foto_get: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path: {
+                lectura_id: string;
+            };
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            /** @description Successful Response */
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": unknown;
                 };
             };
             /** @description Validation Error */
