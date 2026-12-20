@@ -1663,6 +1663,26 @@ export interface paths {
         patch?: never;
         trace?: never;
     };
+    "/api/v1/solicitudes/responsables": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        /**
+         * Responsables
+         * @description Personal activo que puede ser responsable de una incidencia (D-131).
+         */
+        get: operations["responsables_api_v1_solicitudes_responsables_get"];
+        put?: never;
+        post?: never;
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
     "/api/v1/solicitudes/adjuntos/{adjunto_id}/contenido": {
         parameters: {
             query?: never;
@@ -1781,6 +1801,27 @@ export interface paths {
         options?: never;
         head?: never;
         patch?: never;
+        trace?: never;
+    };
+    "/api/v1/solicitudes/{solicitud_id}/incidencia": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        get?: never;
+        put?: never;
+        post?: never;
+        delete?: never;
+        options?: never;
+        head?: never;
+        /**
+         * Gestionar Incidencia
+         * @description Prioridad y responsable de una incidencia (D-112, D-122). Ambos
+         *     opcionales; se envía solo lo que cambia y null lo quita.
+         */
+        patch: operations["gestionar_incidencia_api_v1_solicitudes__solicitud_id__incidencia_patch"];
         trace?: never;
     };
     "/api/v1/comunicados/resumen": {
@@ -2284,6 +2325,110 @@ export interface paths {
         put?: never;
         /** Rechazar */
         post: operations["rechazar_api_v1_reservas__reserva_id__rechazar_post"];
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/api/v1/visitas": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        /** Listar */
+        get: operations["listar_api_v1_visitas_get"];
+        put?: never;
+        /** Registrar */
+        post: operations["registrar_api_v1_visitas_post"];
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/api/v1/visitas/codigo/{codigo}": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        /** Buscar */
+        get: operations["buscar_api_v1_visitas_codigo__codigo__get"];
+        put?: never;
+        post?: never;
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/api/v1/visitas/{visita_id}/ingreso": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        get?: never;
+        put?: never;
+        /** Ingreso */
+        post: operations["ingreso_api_v1_visitas__visita_id__ingreso_post"];
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/api/v1/visitas/{visita_id}/anular": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        get?: never;
+        put?: never;
+        /** Anular */
+        post: operations["anular_api_v1_visitas__visita_id__anular_post"];
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/api/v1/paquetes": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        /** Listar */
+        get: operations["listar_api_v1_paquetes_get"];
+        put?: never;
+        /** Registrar */
+        post: operations["registrar_api_v1_paquetes_post"];
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/api/v1/paquetes/{paquete_id}/entrega": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        get?: never;
+        put?: never;
+        /** Entrega */
+        post: operations["entrega_api_v1_paquetes__paquete_id__entrega_post"];
         delete?: never;
         options?: never;
         head?: never;
@@ -3055,6 +3200,11 @@ export interface components {
             /** Liquidacion Ids */
             liquidacion_ids?: string[] | null;
         };
+        /** EntregaEntrada */
+        EntregaEntrada: {
+            /** Entregado A */
+            entregado_a: string;
+        };
         /** EstadoCuentaReporte */
         EstadoCuentaReporte: {
             estado: components["schemas"]["EstadoCuentaSalida"];
@@ -3266,6 +3416,16 @@ export interface components {
             /** Fecha Corte */
             fecha_corte?: string | null;
         };
+        /**
+         * GestionIncidenciaEntrada
+         * @description Solo cambia lo que se envía; null quita el valor.
+         */
+        GestionIncidenciaEntrada: {
+            /** Prioridad */
+            prioridad?: string | null;
+            /** Responsable Usuario Id */
+            responsable_usuario_id?: string | null;
+        };
         /** HTTPValidationError */
         HTTPValidationError: {
             /** Detail */
@@ -3299,6 +3459,8 @@ export interface components {
             nombre: string | null;
             /** Version */
             version: string;
+            /** Estado */
+            estado: string;
         };
         /** LecturaEntrada */
         LecturaEntrada: {
@@ -3670,6 +3832,50 @@ export interface components {
             referencia?: string | null;
             /** Clave Idempotencia */
             clave_idempotencia?: string | null;
+        };
+        /** PaqueteEntrada */
+        PaqueteEntrada: {
+            /**
+             * Departamento Id
+             * Format: uuid
+             */
+            departamento_id: string;
+            /** Remitente */
+            remitente?: string | null;
+            /** Descripcion */
+            descripcion?: string | null;
+            /** Clave Idempotencia */
+            clave_idempotencia: string;
+        };
+        /** PaqueteSalida */
+        PaqueteSalida: {
+            /**
+             * Id
+             * Format: uuid
+             */
+            id: string;
+            /**
+             * Departamento Id
+             * Format: uuid
+             */
+            departamento_id: string;
+            /** Departamento Codigo */
+            departamento_codigo: string;
+            /** Remitente */
+            remitente: string | null;
+            /** Descripcion */
+            descripcion: string | null;
+            /** Estado */
+            estado: string;
+            /**
+             * Recibido En
+             * Format: date-time
+             */
+            recibido_en: string;
+            /** Entregado En */
+            entregado_en: string | null;
+            /** Entregado A */
+            entregado_a: string | null;
         };
         /** ParametroDepartamentoEntrada */
         "ParametroDepartamentoEntrada-Input": {
@@ -4271,6 +4477,16 @@ export interface components {
             /** Resuelta En */
             resuelta_en: string | null;
         };
+        /** ResponsableSalida */
+        ResponsableSalida: {
+            /**
+             * Usuario Id
+             * Format: uuid
+             */
+            usuario_id: string;
+            /** Nombre */
+            nombre: string;
+        };
         /** ResumenFinancieroSalida */
         ResumenFinancieroSalida: {
             periodo: components["schemas"]["PeriodoRef"];
@@ -4402,6 +4618,9 @@ export interface components {
             ultima_actividad_en: string;
             /** Pendiente Lectura */
             pendiente_lectura: boolean;
+            /** Prioridad */
+            prioridad?: string | null;
+            responsable?: components["schemas"]["ResponsableSalida"] | null;
             /** Descripcion */
             descripcion: string;
             /** Mensajes */
@@ -4474,6 +4693,9 @@ export interface components {
             ultima_actividad_en: string;
             /** Pendiente Lectura */
             pendiente_lectura: boolean;
+            /** Prioridad */
+            prioridad?: string | null;
+            responsable?: components["schemas"]["ResponsableSalida"] | null;
         };
         /** SolicitudResumenSalida */
         SolicitudResumenSalida: {
@@ -4707,6 +4929,78 @@ export interface components {
             es_principal: boolean;
             /** Vigente */
             vigente: boolean;
+        };
+        /** VisitaAnularEntrada */
+        VisitaAnularEntrada: {
+            /** Motivo */
+            motivo?: string | null;
+        };
+        /** VisitaEntrada */
+        VisitaEntrada: {
+            /**
+             * Persona Id
+             * Format: uuid
+             */
+            persona_id: string;
+            /** Visitante */
+            visitante: string;
+            /**
+             * Fecha
+             * Format: date
+             */
+            fecha: string;
+            /** Personas */
+            personas: number;
+            /** Clave Idempotencia */
+            clave_idempotencia: string;
+        };
+        /** VisitaSalida */
+        VisitaSalida: {
+            /**
+             * Id
+             * Format: uuid
+             */
+            id: string;
+            /**
+             * Departamento Id
+             * Format: uuid
+             */
+            departamento_id: string;
+            /** Departamento Codigo */
+            departamento_codigo: string;
+            /**
+             * Persona Id
+             * Format: uuid
+             */
+            persona_id: string;
+            /** Persona Nombre */
+            persona_nombre: string;
+            /** Visitante */
+            visitante: string;
+            /**
+             * Fecha
+             * Format: date
+             */
+            fecha: string;
+            /** Personas */
+            personas: number;
+            /** Codigo */
+            codigo: string;
+            /** Estado */
+            estado: string;
+            /** Ingreso En */
+            ingreso_en: string | null;
+            /** Anulada En */
+            anulada_en: string | null;
+            /** Anulada Por */
+            anulada_por: string | null;
+            /** Motivo */
+            motivo: string | null;
+            /**
+             * Creada En
+             * Format: date-time
+             */
+            creada_en: string;
         };
         /** CuentaSalida */
         app__modules__auth__schemas__CuentaSalida: {
@@ -8870,6 +9164,26 @@ export interface operations {
             };
         };
     };
+    responsables_api_v1_solicitudes_responsables_get: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            /** @description Successful Response */
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["ResponsableSalida"][];
+                };
+            };
+        };
+    };
     descargar_adjunto_api_v1_solicitudes_adjuntos__adjunto_id__contenido_get: {
         parameters: {
             query?: never;
@@ -8906,6 +9220,8 @@ export interface operations {
             query?: {
                 estado?: string | null;
                 categoria?: string | null;
+                prioridad?: string | null;
+                responsable_usuario_id?: string | null;
             };
             header?: never;
             path?: never;
@@ -9104,6 +9420,41 @@ export interface operations {
             cookie?: never;
         };
         requestBody?: never;
+        responses: {
+            /** @description Successful Response */
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["SolicitudDetalle"];
+                };
+            };
+            /** @description Validation Error */
+            422: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["HTTPValidationError"];
+                };
+            };
+        };
+    };
+    gestionar_incidencia_api_v1_solicitudes__solicitud_id__incidencia_patch: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path: {
+                solicitud_id: string;
+            };
+            cookie?: never;
+        };
+        requestBody: {
+            content: {
+                "application/json": components["schemas"]["GestionIncidenciaEntrada"];
+            };
+        };
         responses: {
             /** @description Successful Response */
             200: {
@@ -10257,6 +10608,273 @@ export interface operations {
                 };
                 content: {
                     "application/json": components["schemas"]["ReservaSalida"];
+                };
+            };
+            /** @description Validation Error */
+            422: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["HTTPValidationError"];
+                };
+            };
+        };
+    };
+    listar_api_v1_visitas_get: {
+        parameters: {
+            query?: {
+                desde?: string | null;
+                hasta?: string | null;
+                estado?: string | null;
+                departamento_id?: string | null;
+                codigo?: string | null;
+            };
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            /** @description Successful Response */
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["VisitaSalida"][];
+                };
+            };
+            /** @description Validation Error */
+            422: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["HTTPValidationError"];
+                };
+            };
+        };
+    };
+    registrar_api_v1_visitas_post: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        requestBody: {
+            content: {
+                "application/json": components["schemas"]["VisitaEntrada"];
+            };
+        };
+        responses: {
+            /** @description Successful Response */
+            201: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["VisitaSalida"];
+                };
+            };
+            /** @description Validation Error */
+            422: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["HTTPValidationError"];
+                };
+            };
+        };
+    };
+    buscar_api_v1_visitas_codigo__codigo__get: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path: {
+                codigo: string;
+            };
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            /** @description Successful Response */
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["VisitaSalida"];
+                };
+            };
+            /** @description Validation Error */
+            422: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["HTTPValidationError"];
+                };
+            };
+        };
+    };
+    ingreso_api_v1_visitas__visita_id__ingreso_post: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path: {
+                visita_id: string;
+            };
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            /** @description Successful Response */
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["VisitaSalida"];
+                };
+            };
+            /** @description Validation Error */
+            422: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["HTTPValidationError"];
+                };
+            };
+        };
+    };
+    anular_api_v1_visitas__visita_id__anular_post: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path: {
+                visita_id: string;
+            };
+            cookie?: never;
+        };
+        requestBody?: {
+            content: {
+                "application/json": components["schemas"]["VisitaAnularEntrada"] | null;
+            };
+        };
+        responses: {
+            /** @description Successful Response */
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["VisitaSalida"];
+                };
+            };
+            /** @description Validation Error */
+            422: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["HTTPValidationError"];
+                };
+            };
+        };
+    };
+    listar_api_v1_paquetes_get: {
+        parameters: {
+            query?: {
+                estado?: string | null;
+                departamento_id?: string | null;
+                desde?: string | null;
+                hasta?: string | null;
+            };
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            /** @description Successful Response */
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["PaqueteSalida"][];
+                };
+            };
+            /** @description Validation Error */
+            422: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["HTTPValidationError"];
+                };
+            };
+        };
+    };
+    registrar_api_v1_paquetes_post: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        requestBody: {
+            content: {
+                "application/json": components["schemas"]["PaqueteEntrada"];
+            };
+        };
+        responses: {
+            /** @description Successful Response */
+            201: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["PaqueteSalida"];
+                };
+            };
+            /** @description Validation Error */
+            422: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["HTTPValidationError"];
+                };
+            };
+        };
+    };
+    entrega_api_v1_paquetes__paquete_id__entrega_post: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path: {
+                paquete_id: string;
+            };
+            cookie?: never;
+        };
+        requestBody: {
+            content: {
+                "application/json": components["schemas"]["EntregaEntrada"];
+            };
+        };
+        responses: {
+            /** @description Successful Response */
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["PaqueteSalida"];
                 };
             };
             /** @description Validation Error */

@@ -11,6 +11,7 @@ import { usePermisos } from "@/shared/hooks/usePermisos";
 import { formatFechaHora } from "@/shared/lib/formato";
 import { getApiErrorMessage } from "@/shared/lib/http-error";
 import { Hilo } from "../components/Hilo";
+import { GestionIncidenciaCampos } from "../components/GestionIncidencia";
 import { Respuesta } from "../components/Respuesta";
 import { cerrarSolicitud, clavesSolicitudes, marcarEnAtencion, marcarLeida, obtenerSolicitud } from "../services/solicitudes.service";
 import { nombreCategoria, nombreEstado, tonoEstado } from "../types";
@@ -89,6 +90,12 @@ export default function SolicitudPage() {
           />
         </div>
       </Tarjeta>
+
+      {s.categoria === "incidencia" && puede("solicitudes.gestionar") && (
+        <Tarjeta titulo="Gestión de la incidencia" className="mb-6">
+          <GestionIncidenciaCampos solicitud={s} />
+        </Tarjeta>
+      )}
 
       <Tarjeta titulo="Conversación" className="mb-6">
         <div className="space-y-6 p-5">

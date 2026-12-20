@@ -7,8 +7,19 @@ import { Select } from "@/shared/components/app/Formulario";
 import { Encabezado, Etiqueta } from "@/shared/components/app/Pagina";
 import { Tabla, type Columna } from "@/shared/components/app/Tabla";
 import { formatFechaHora } from "@/shared/lib/formato";
-import { clavesSolicitudes, listarSolicitudes, type FiltroSolicitudes } from "../services/solicitudes.service";
-import { CATEGORIAS, ESTADOS, nombreCategoria, nombreEstado, tonoEstado, type SolicitudResumen } from "../types";
+import { usePermisos } from "@/shared/hooks/usePermisos";
+import { clavesSolicitudes, listarResponsables, listarSolicitudes, type FiltroSolicitudes } from "../services/solicitudes.service";
+import {
+  CATEGORIAS,
+  ESTADOS,
+  PRIORIDADES,
+  nombreCategoria,
+  nombreEstado,
+  nombrePrioridad,
+  tonoEstado,
+  tonoPrioridad,
+  type SolicitudResumen,
+} from "../types";
 
 const columnas: Columna<SolicitudResumen>[] = [
   {
@@ -24,6 +35,11 @@ const columnas: Columna<SolicitudResumen>[] = [
   { titulo: "Asunto", celda: (s) => <span className="block max-w-xs truncate">{s.asunto}</span> },
   { titulo: "Departamento", celda: (s) => s.departamento_codigo ?? "—" },
   { titulo: "Estado", celda: (s) => <Etiqueta tono={tonoEstado(s.estado)}>{nombreEstado(s.estado)}</Etiqueta> },
+  {
+    titulo: "Prioridad",
+    celda: (s) => (s.prioridad ? <Etiqueta tono={tonoPrioridad(s.prioridad)}>{nombrePrioridad(s.prioridad)}</Etiqueta> : <span className="text-gray-400">—</span>),
+  },
+  { titulo: "Responsable", celda: (s) => s.responsable?.nombre ?? <span className="text-gray-400">—</span> },
   { titulo: "Última actividad", celda: (s) => <span className="whitespace-nowrap text-gray-500">{formatFechaHora(s.ultima_actividad_en)}</span> },
 ];
 
@@ -32,6 +48,9 @@ export default function SolicitudesPage() {
   const navigate = useNavigate();
   const [filtro, setFiltro] = useState<FiltroSolicitudes>({});
   const lista = useQuery({ queryKey: clavesSolicitudes.lista(filtro), queryFn: () => listarSolicitudes(filtro) });
+  const { puede } = usePermisos();
+  const gestiona = puede("solicitudes.gestionar");
+  const responsables = useQuery({ queryKey: clavesSolicitudes.responsables, queryFn: listarResponsables, enabled: gestiona });
 
   return (
     <>
@@ -61,6 +80,31 @@ export default function SolicitudesPage() {
             </option>
           ))}
         </Select>
+        {gestiona && (
+          <>
+            <Select aria-label="Filtrar por prioridad" className="sm:w-48" value={filtro.prioridad ?? ""} onChange={(e) => setFiltro((f) => ({ ...f, prioridad: e.target.value || undefined }))}>
+              <option value="">Todas las prioridades</option>
+              {PRIORIDADES.map((p) => (
+                <option key={p} value={p}>
+                  {nombrePrioridad(p)}
+                </option>
+              ))}
+            </Select>
+            <Select
+              aria-label="Filtrar por responsable"
+              className="sm:w-56"
+              value={filtro.responsable_usuario_id ?? ""}
+              onChange={(e) => setFiltro((f) => ({ ...f, responsable_usuario_id: e.target.value || undefined }))}
+            >
+              <option value="">Todos los responsables</option>
+              {responsables.data?.map((r) => (
+                <option key={r.usuario_id} value={r.usuario_id}>
+                  {r.nombre}
+                </option>
+              ))}
+            </Select>
+          </>
+        )}
       </div>
       <div className="rounded-2xl border border-gray-100 bg-white shadow-sm">
         <Tabla

@@ -3,13 +3,15 @@ import type {
   AdjuntoSolicitud,
   ConfiguracionSolicitudes,
   ConfiguracionSolicitudesEntrada,
+  GestionIncidencia,
   MensajeSolicitud,
+  Responsable,
   ResumenSolicitudes,
   SolicitudDetalle,
   SolicitudResumen,
 } from "../types";
 
-export type FiltroSolicitudes = { estado?: string; categoria?: string };
+export type FiltroSolicitudes = { estado?: string; categoria?: string; prioridad?: string; responsable_usuario_id?: string };
 
 /** Quita los filtros vacíos para no enviarlos. */
 const limpio = (f: object) => Object.fromEntries(Object.entries(f).filter(([, v]) => v !== undefined && v !== ""));
@@ -20,6 +22,7 @@ export const clavesSolicitudes = {
   uno: (id: string) => ["solicitudes", id] as const,
   resumen: ["solicitudes", "resumen"] as const,
   configuracion: ["solicitudes", "configuracion"] as const,
+  responsables: ["solicitudes", "responsables"] as const,
 };
 
 export const listarSolicitudes = async (f: FiltroSolicitudes): Promise<SolicitudResumen[]> =>
@@ -36,6 +39,14 @@ export const marcarEnAtencion = async (id: string): Promise<SolicitudDetalle> =>
 
 export const cerrarSolicitud = async (id: string): Promise<SolicitudDetalle> =>
   (await api.post<SolicitudDetalle>(`/solicitudes/${id}/cerrar`)).data;
+
+/** Prioridad y responsable de una incidencia: solo cambia lo enviado; null lo quita (D-122). */
+export const gestionarIncidencia = async (id: string, d: GestionIncidencia): Promise<SolicitudDetalle> =>
+  (await api.patch<SolicitudDetalle>(`/solicitudes/${id}/incidencia`, d)).data;
+
+/** Personal activo que puede ser responsable de una incidencia (D-131). */
+export const listarResponsables = async (): Promise<Responsable[]> =>
+  (await api.get<Responsable[]>("/solicitudes/responsables")).data;
 
 export const resumenSolicitudes = async (): Promise<ResumenSolicitudes> =>
   (await api.get<ResumenSolicitudes>("/solicitudes/resumen")).data;
