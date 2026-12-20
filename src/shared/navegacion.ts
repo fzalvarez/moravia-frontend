@@ -19,6 +19,7 @@ import {
   TruckIcon,
   UserCheckIcon,
   UsersIcon,
+  VoteIcon,
 } from "lucide-react";
 import type { Puede } from "./hooks/usePermisos";
 
@@ -39,6 +40,7 @@ export const SECCIONES: { label: string; items: Seccion[] }[] = [
       { label: "Departamentos", icon: Building2Icon, to: "/departamentos", descripcion: "Unidades, anexos y ocupantes", visible: (p) => p.puede("departamentos.ver") },
       { label: "Personas", icon: UsersIcon, to: "/personas", descripcion: "Propietarios, residentes y sus vínculos", visible: (p) => p.puede("personas.ver") },
       { label: "Avisos", icon: MegaphoneIcon, to: "/avisos", descripcion: "Comunicados a los departamentos", visible: (p) => p.esAdministrador },
+      { label: "Asambleas", icon: VoteIcon, to: "/asambleas", descripcion: "Votaciones de los departamentos y sus resultados", visible: (p) => p.puede("asambleas.gestionar") },
       { label: "Solicitudes", icon: InboxIcon, to: "/solicitudes", descripcion: "Reclamos y consultas de los departamentos", visible: (p) => p.puede("solicitudes.gestionar") },
       { label: "Comunicados", icon: MessageSquareTextIcon, to: "/comunicados", descripcion: "Publicaciones entre vecinos de cada torre", visible: (p) => p.puede("comunicados.moderar") },
       { label: "Áreas comunes", icon: TreePineIcon, to: "/areas-comunes", descripcion: "Espacios, horarios, fotografías y bloqueos", visible: (p) => p.puede("reservas.gestionar") },

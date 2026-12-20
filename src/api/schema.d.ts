@@ -2573,6 +2573,93 @@ export interface paths {
         patch?: never;
         trace?: never;
     };
+    "/api/v1/votaciones": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        /** Listar */
+        get: operations["listar_api_v1_votaciones_get"];
+        put?: never;
+        /** Crear */
+        post: operations["crear_api_v1_votaciones_post"];
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/api/v1/votaciones/{votacion_id}": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        /** Obtener */
+        get: operations["obtener_api_v1_votaciones__votacion_id__get"];
+        /** Actualizar */
+        put: operations["actualizar_api_v1_votaciones__votacion_id__put"];
+        post?: never;
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/api/v1/votaciones/{votacion_id}/publicar": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        get?: never;
+        put?: never;
+        /** Publicar */
+        post: operations["publicar_api_v1_votaciones__votacion_id__publicar_post"];
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/api/v1/votaciones/{votacion_id}/anular": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        get?: never;
+        put?: never;
+        /** Anular */
+        post: operations["anular_api_v1_votaciones__votacion_id__anular_post"];
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/api/v1/votaciones/{votacion_id}/voto": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        get?: never;
+        put?: never;
+        /** Votar */
+        post: operations["votar_api_v1_votaciones__votacion_id__voto_post"];
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
 }
 export type webhooks = Record<string, never>;
 export interface components {
@@ -2692,6 +2779,11 @@ export interface components {
              * Format: uuid
              */
             departamento_id: string;
+        };
+        /** AnulacionEntrada */
+        AnulacionEntrada: {
+            /** Motivo */
+            motivo: string;
         };
         /** AnularEntrada */
         AnularEntrada: {
@@ -3261,6 +3353,18 @@ export interface components {
         ConsultaDniEntrada: {
             /** Dni */
             dni: string;
+        };
+        /** ConteoSalida */
+        ConteoSalida: {
+            /**
+             * Opcion Id
+             * Format: uuid
+             */
+            opcion_id: string;
+            /** Texto */
+            texto: string;
+            /** Votos */
+            votos: number;
         };
         /** CuentaCrear */
         CuentaCrear: {
@@ -4055,6 +4159,18 @@ export interface components {
          * @enum {string}
          */
         Nomenclatura: "letras" | "numeros" | "nombres";
+        /** OpcionSalida */
+        OpcionSalida: {
+            /**
+             * Id
+             * Format: uuid
+             */
+            id: string;
+            /** Texto */
+            texto: string;
+            /** Clave */
+            clave: string | null;
+        };
         /** Pagina[DepartamentoSalida] */
         Pagina_DepartamentoSalida_: {
             /** Items */
@@ -4767,6 +4883,17 @@ export interface components {
             /** Nombre */
             nombre: string;
         };
+        /** ResultadoSalida */
+        ResultadoSalida: {
+            /** Votos */
+            votos: number;
+            /** Conteo */
+            conteo: components["schemas"]["ConteoSalida"][];
+            /** Decision */
+            decision: string;
+            /** Ganadora Id */
+            ganadora_id: string | null;
+        };
         /** ResumenFinancieroSalida */
         ResumenFinancieroSalida: {
             periodo: components["schemas"]["PeriodoRef"];
@@ -5281,6 +5408,97 @@ export interface components {
              * Format: date-time
              */
             creada_en: string;
+        };
+        /** VotacionEntrada */
+        VotacionEntrada: {
+            /** Titulo */
+            titulo: string;
+            /** Resumen */
+            resumen: string;
+            /** Tipo */
+            tipo: string;
+            /** Ambito */
+            ambito: string;
+            /** Torre Id */
+            torre_id?: string | null;
+            /** Piso */
+            piso?: number | null;
+            /**
+             * Abre En
+             * Format: date-time
+             */
+            abre_en: string;
+            /**
+             * Cierra En
+             * Format: date-time
+             */
+            cierra_en: string;
+            /** Opciones */
+            opciones?: string[] | null;
+        };
+        /** VotacionSalida */
+        VotacionSalida: {
+            /**
+             * Id
+             * Format: uuid
+             */
+            id: string;
+            /** Titulo */
+            titulo: string;
+            /** Resumen */
+            resumen: string;
+            /** Tipo */
+            tipo: string;
+            /** Ambito */
+            ambito: string;
+            /** Torre Id */
+            torre_id: string | null;
+            /** Torre Nombre */
+            torre_nombre: string | null;
+            /** Piso */
+            piso: number | null;
+            /**
+             * Abre En
+             * Format: date-time
+             */
+            abre_en: string;
+            /**
+             * Cierra En
+             * Format: date-time
+             */
+            cierra_en: string;
+            /** Estado */
+            estado: string;
+            /** Opciones */
+            opciones: components["schemas"]["OpcionSalida"][];
+            /** Publicada En */
+            publicada_en: string | null;
+            /** Anulada En */
+            anulada_en: string | null;
+            /** Motivo Anulacion */
+            motivo_anulacion: string | null;
+            /** Votos Emitidos */
+            votos_emitidos: number | null;
+            /** Departamentos Habilitados */
+            departamentos_habilitados: number | null;
+            /** Ya Voto */
+            ya_voto: boolean | null;
+            /** Mi Opcion Id */
+            mi_opcion_id: string | null;
+            resultado: components["schemas"]["ResultadoSalida"] | null;
+        };
+        /**
+         * VotoEntrada
+         * @description `confirmado` debe ser true: el departamento declara que está seguro (D-139).
+         */
+        VotoEntrada: {
+            /**
+             * Opcion Id
+             * Format: uuid
+             */
+            opcion_id: string;
+            /** Confirmado */
+            confirmado: boolean;
         };
         /** CuentaSalida */
         app__modules__auth__schemas__CuentaSalida: {
@@ -11469,6 +11687,226 @@ export interface operations {
                 };
                 content: {
                     "application/json": unknown;
+                };
+            };
+            /** @description Validation Error */
+            422: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["HTTPValidationError"];
+                };
+            };
+        };
+    };
+    listar_api_v1_votaciones_get: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            /** @description Successful Response */
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["VotacionSalida"][];
+                };
+            };
+        };
+    };
+    crear_api_v1_votaciones_post: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        requestBody: {
+            content: {
+                "application/json": components["schemas"]["VotacionEntrada"];
+            };
+        };
+        responses: {
+            /** @description Successful Response */
+            201: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["VotacionSalida"];
+                };
+            };
+            /** @description Validation Error */
+            422: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["HTTPValidationError"];
+                };
+            };
+        };
+    };
+    obtener_api_v1_votaciones__votacion_id__get: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path: {
+                votacion_id: string;
+            };
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            /** @description Successful Response */
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["VotacionSalida"];
+                };
+            };
+            /** @description Validation Error */
+            422: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["HTTPValidationError"];
+                };
+            };
+        };
+    };
+    actualizar_api_v1_votaciones__votacion_id__put: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path: {
+                votacion_id: string;
+            };
+            cookie?: never;
+        };
+        requestBody: {
+            content: {
+                "application/json": components["schemas"]["VotacionEntrada"];
+            };
+        };
+        responses: {
+            /** @description Successful Response */
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["VotacionSalida"];
+                };
+            };
+            /** @description Validation Error */
+            422: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["HTTPValidationError"];
+                };
+            };
+        };
+    };
+    publicar_api_v1_votaciones__votacion_id__publicar_post: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path: {
+                votacion_id: string;
+            };
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            /** @description Successful Response */
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["VotacionSalida"];
+                };
+            };
+            /** @description Validation Error */
+            422: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["HTTPValidationError"];
+                };
+            };
+        };
+    };
+    anular_api_v1_votaciones__votacion_id__anular_post: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path: {
+                votacion_id: string;
+            };
+            cookie?: never;
+        };
+        requestBody: {
+            content: {
+                "application/json": components["schemas"]["AnulacionEntrada"];
+            };
+        };
+        responses: {
+            /** @description Successful Response */
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["VotacionSalida"];
+                };
+            };
+            /** @description Validation Error */
+            422: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["HTTPValidationError"];
+                };
+            };
+        };
+    };
+    votar_api_v1_votaciones__votacion_id__voto_post: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path: {
+                votacion_id: string;
+            };
+            cookie?: never;
+        };
+        requestBody: {
+            content: {
+                "application/json": components["schemas"]["VotoEntrada"];
+            };
+        };
+        responses: {
+            /** @description Successful Response */
+            201: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["VotacionSalida"];
                 };
             };
             /** @description Validation Error */
